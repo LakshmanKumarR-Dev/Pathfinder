@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+      :root {
+        --primary: #4361ee;
+        --primary-light: #4895ef;
+        --secondary: #3f37c9;
+        --success: #4cc9f0;
+        --danger: #f72585;
+        --warning: #f8961e;
+        --info: #43aa8b;
+        --dark: #212529;
+        --light: #f8f9fa;
+        --white: #ffffff;
+        --gray: #6c757d;
+        --gray-light: #e9ecef;
+        --border-radius: 12px;
+        --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #f5f7fb;
+        color: var(--dark);
+        line-height: 1.6;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      /* Header Styles */
+      header {
+        background: var(--white);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        font-weight: 700;
+        font-size: 1.3rem;
+        color: var(--primary);
+      }
+
+      .logo i {
+        margin-right: 8px;
+        font-size: 1.5rem;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 500;
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--primary);
+      }
+
+      .auth-buttons {
+        display: flex;
+        gap: 15px;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        border-radius: var(--border-radius);
+        border: none;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: var(--secondary);
+        transform: translateY(-2px);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--primary);
+        border: 1px solid var(--primary);
+      }
+
+      .btn-outline:hover {
+        background: rgba(67, 97, 238, 0.1);
+      }
+
+      /* Hero Section */
+      .features-hero {
+        padding: 8rem 0 4rem;
+        background: linear-gradient(135deg, #4361ee, #3a0ca3);
+        color: white;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .features-hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="rgba(255,255,255,0.05)"><polygon points="1000,0 1000,100 0,100"></polygon></svg>');
+        background-size: cover;
+      }
+
+      .features-hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        position: relative;
+      }
+
+      .features-hero p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      /* NEW: Stats Section */
+      .stats-section {
+        background: var(--white);
+        padding: 4rem 0;
+        text-align: center;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+        margin-top: 3rem;
+      }
+
+      .stat-card {
+        padding: 2rem;
+        background: var(--light);
+        border-radius: var(--border-radius);
+        transition: var(--transition);
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--box-shadow);
+      }
+
+      .stat-value {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-label {
+        color: var(--gray);
+        font-size: 1rem;
+      }
+
+      /* NEW: Core Features Section */
+      .core-features {
+        padding: 5rem 0;
+        background: var(--light);
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      .section-header h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--dark);
+      }
+
+      .section-header p {
+        font-size: 1.1rem;
+        color: var(--gray);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .features-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 3rem;
+        flex-wrap: wrap;
+      }
+
+      .feature-tab {
+        padding: 12px 24px;
+        background: var(--white);
+        border: 2px solid var(--gray-light);
+        border-radius: 30px;
+        cursor: pointer;
+        transition: var(--transition);
+        font-weight: 500;
+      }
+
+      .feature-tab.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .feature-card {
+        background: var(--white);
+        padding: 2.5rem;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        transition: var(--transition);
+        text-align: center;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .feature-icon {
+        width: 80px;
+        height: 80px;
+        background: rgba(67, 97, 238, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        color: var(--primary);
+        font-size: 2rem;
+      }
+
+      .feature-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--dark);
+      }
+
+      .feature-card p {
+        color: var(--gray);
+        margin-bottom: 1.5rem;
+      }
+
+      .feature-list {
+        text-align: left;
+        margin-bottom: 1.5rem;
+      }
+
+      .feature-list li {
+        padding: 8px 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .feature-list li i {
+        color: var(--success);
+      }
+
+      /* NEW: Comparison Table */
+      .comparison-section {
+        padding: 5rem 0;
+        background: var(--white);
+      }
+
+      .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 2rem;
+        box-shadow: var(--box-shadow);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+      }
+
+      .comparison-table th,
+      .comparison-table td {
+        padding: 1.5rem;
+        text-align: left;
+        border-bottom: 1px solid var(--gray-light);
+      }
+
+      .comparison-table th {
+        background: var(--primary);
+        color: white;
+        font-weight: 600;
+      }
+
+      .comparison-table tr:hover {
+        background: var(--light);
+      }
+
+      .feature-check {
+        color: var(--success);
+        font-weight: bold;
+      }
+
+      .feature-missing {
+        color: var(--gray);
+      }
+
+      /* NEW: Success Stories */
+      .success-stories {
+        padding: 5rem 0;
+        background: var(--light);
+      }
+
+      .stories-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 3rem;
+      }
+
+      .story-card {
+        background: var(--white);
+        padding: 2.5rem;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        transition: var(--transition);
+      }
+
+      .story-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .story-quote {
+        font-style: italic;
+        margin-bottom: 1.5rem;
+        color: var(--dark);
+        line-height: 1.8;
+      }
+
+      .story-author {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .author-avatar {
+        width: 60px;
+        height: 60px;
+        background: var(--primary);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 1.2rem;
+      }
+
+      .author-info h4 {
+        margin-bottom: 5px;
+        color: var(--dark);
+      }
+
+      .author-info p {
+        color: var(--gray);
+        font-size: 0.9rem;
+      }
+
+      /* NEW: Integration Partners */
+      .integrations-section {
+        padding: 5rem 0;
+        background: var(--white);
+      }
+
+      .partners-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 30px;
+        margin-top: 3rem;
+      }
+
+      .partner-logo {
+        background: var(--light);
+        padding: 2rem;
+        border-radius: var(--border-radius);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+        height: 120px;
+      }
+
+      .partner-logo:hover {
+        transform: scale(1.05);
+        box-shadow: var(--box-shadow);
+      }
+
+      .partner-logo img {
+        max-width: 100%;
+        max-height: 50px;
+        filter: grayscale(100%);
+        transition: var(--transition);
+      }
+
+      .partner-logo:hover img {
+        filter: grayscale(0%);
+      }
+
+      /* NEW: Pricing Section */
+      .pricing-section {
+        padding: 5rem 0;
+        background: var(--light);
+      }
+
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 3rem;
+      }
+
+      .pricing-card {
+        background: var(--white);
+        padding: 3rem 2rem;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        transition: var(--transition);
+        text-align: center;
+        position: relative;
+      }
+
+      .pricing-card.featured {
+        border: 2px solid var(--primary);
+        transform: scale(1.05);
+      }
+
+      .pricing-card.featured::before {
+        content: "Most Popular";
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--primary);
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .pricing-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .pricing-card.featured:hover {
+        transform: scale(1.05) translateY(-10px);
+      }
+
+      .plan-name {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--dark);
+      }
+
+      .plan-price {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 1rem;
+      }
+
+      .plan-period {
+        color: var(--gray);
+        margin-bottom: 2rem;
+      }
+
+      .plan-features {
+        list-style: none;
+        margin-bottom: 2rem;
+        text-align: left;
+      }
+
+      .plan-features li {
+        padding: 10px 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .plan-features li i {
+        color: var(--success);
+      }
+
+      /* NEW: FAQ Section */
+      .faq-section {
+        padding: 5rem 0;
+        background: var(--white);
+      }
+
+      .faq-grid {
+        max-width: 800px;
+        margin: 3rem auto 0;
+      }
+
+      .faq-item {
+        background: var(--light);
+        border-radius: var(--border-radius);
+        margin-bottom: 15px;
+        overflow: hidden;
+      }
+
+      .faq-question {
+        padding: 1.5rem;
+        background: var(--white);
+        border: none;
+        width: 100%;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: var(--transition);
+      }
+
+      .faq-question:hover {
+        background: var(--gray-light);
+      }
+
+      .faq-answer {
+        padding: 0 1.5rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: var(--transition);
+      }
+
+      .faq-item.active .faq-answer {
+        padding: 1.5rem;
+        max-height: 500px;
+      }
+
+      .faq-item.active .faq-question i {
+        transform: rotate(180deg);
+      }
+
+      /* NEW: Feature Request */
+      .feature-request {
+        padding: 5rem 0;
+        background: linear-gradient(135deg, #4361ee, #3a0ca3);
+        color: white;
+        text-align: center;
+      }
+
+      .request-form {
+        max-width: 600px;
+        margin: 3rem auto 0;
+        background: var(--white);
+        padding: 3rem;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+        text-align: left;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--dark);
+        font-weight: 500;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid var(--gray-light);
+        border-radius: var(--border-radius);
+        font-size: 1rem;
+        transition: var(--transition);
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+      }
+
+      textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      /* Footer Styles */
+      footer {
+        background: var(--dark);
+        color: white;
+        padding: 4rem 0 2rem;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        margin-bottom: 3rem;
+      }
+
+      .footer-column h3 {
+        margin-bottom: 1.5rem;
+        font-size: 1.2rem;
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+
+      .footer-links a {
+        color: var(--gray-light);
+        text-decoration: none;
+        transition: var(--transition);
+      }
+
+      .footer-links a:hover {
+        color: white;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--gray-light);
+        font-size: 0.9rem;
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 992px) {
+        .navbar {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .nav-links {
+          gap: 20px;
+        }
+
+        .features-hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .pricing-card.featured {
+          transform: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          flex-direction: column;
+          gap: 10px;
+          text-align: center;
+        }
+
+        .auth-buttons {
+          flex-direction: column;
+          width: 100%;
+          max-width: 200px;
+        }
+
+        .features-hero h1 {
+          font-size: 2rem;
+        }
+
+        .features-hero p {
+          font-size: 1rem;
+        }
+
+        .features-tabs {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .feature-tab {
+          width: 100%;
+          max-width: 300px;
+        }
+
+        .comparison-table {
+          display: block;
+          overflow-x: auto;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .container {
+          padding: 0 20px;
+        }
+
+        .features-hero {
+          padding: 6rem 0 3rem;
+        }
+
+        .section-header h2 {
+          font-size: 2rem;
+        }
+
+        .feature-card,
+        .pricing-card,
+        .story-card,
+        .request-form {
+          padding: 1.5rem;
+        }
+
+        .stat-value {
+          font-size: 2.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <div class="logo">
+            <i class="fas fa-route"></i>
+            <span>Pathfinder AI</span>
+          </div>
+          <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/features" class="active">Features</a></li>
+            <li><a href="/how-it-works">How It Works</a></li>
+          </ul>
+          <div class="auth-buttons">
+            <% if (user) { %>
+            <a href="/dashboard" class="btn btn-outline">Dashboard</a>
+            <a href="/logout" class="btn btn-primary">Logout</a>
+            <% } else { %>
+            <a href="/auth/login" class="btn btn-outline">Login</a>
+            <a href="/auth/register" class="btn btn-primary">Get Started</a>
+            <% } %>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <section class="features-hero">
+      <div class="container">
+        <h1>Powerful Features for Career Success</h1>
+        <p>
+          Discover how Pathfinder AI's comprehensive toolkit can transform your
+          career journey
+        </p>
+      </div>
+    </section>
+
+    <!-- NEW: Stats Section -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Trusted by Career Changers Worldwide</h2>
+          <p>
+            Join thousands of users who have transformed their careers with
+            Pathfinder AI
+          </p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">15K+</div>
+            <div class="stat-label">Successful Career Transitions</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">94%</div>
+            <div class="stat-label">User Satisfaction Rate</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">2.5x</div>
+            <div class="stat-label">Faster Job Placement</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">300+</div>
+            <div class="stat-label">Industry Partnerships</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: Core Features Section -->
+    <section class="core-features">
+      <div class="container">
+        <div class="section-header">
+          <h2>Comprehensive Career Development Suite</h2>
+          <p>Everything you need to navigate your career path successfully</p>
+        </div>
+
+        <div class="features-tabs">
+          <div class="feature-tab active" data-tab="all">All Features</div>
+          <div class="feature-tab" data-tab="planning">Career Planning</div>
+          <div class="feature-tab" data-tab="skills">Skill Development</div>
+          <div class="feature-tab" data-tab="job-search">Job Search</div>
+        </div>
+
+        <div class="features-grid" id="featuresContainer">
+          <!-- Career Planning Features -->
+          <div class="feature-card" data-category="planning">
+            <div class="feature-icon">
+              <i class="fas fa-route"></i>
+            </div>
+            <h3>AI Career Pathfinder</h3>
+            <p>
+              Personalized career roadmap based on your skills, interests, and
+              market demand
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-check"></i> Personalized career recommendations
+              </li>
+              <li><i class="fas fa-check"></i> Skills gap analysis</li>
+              <li><i class="fas fa-check"></i> Market trend insights</li>
+              <li><i class="fas fa-check"></i> Progress tracking</li>
+            </ul>
+            <a href="#" class="btn btn-outline">Learn More</a>
+          </div>
+
+          <div class="feature-card" data-category="planning">
+            <div class="feature-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>Skills Assessment</h3>
+            <p>
+              Comprehensive evaluation of your current skills and identification
+              of growth areas
+            </p>
+            <ul class="feature-list">
+              <li><i class="fas fa-check"></i> Technical skills evaluation</li>
+              <li><i class="fas fa-check"></i> Soft skills assessment</li>
+              <li>
+                <i class="fas fa-check"></i> Industry benchmark comparison
+              </li>
+              <li>
+                <i class="fas fa-check"></i> Personalized improvement plan
+              </li>
+            </ul>
+            <a href="#" class="btn btn-outline">Learn More</a>
+          </div>
+
+          <!-- Skill Development Features -->
+          <div class="feature-card" data-category="skills">
+            <div class="feature-icon">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h3>Personalized Learning</h3>
+            <p>
+              AI-curated learning paths with resources tailored to your career
+              goals
+            </p>
+            <ul class="feature-list">
+              <li><i class="fas fa-check"></i> Custom learning paths</li>
+              <li><i class="fas fa-check"></i> Video courses & tutorials</li>
+              <li>
+                <i class="fas fa-check"></i> Interactive coding challenges
+              </li>
+              <li><i class="fas fa-check"></i> Progress certifications</li>
+            </ul>
+            <a href="#" class="btn btn-outline">Learn More</a>
+          </div>
+
+          <div class="feature-card" data-category="skills">
+            <div class="feature-icon">
+              <i class="fas fa-comments"></i>
+            </div>
+            <h3>AI Mock Interviews</h3>
+            <p>
+              Practice interviews with AI that provides real-time feedback and
+              scoring
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-check"></i> Technical & behavioral questions
+              </li>
+              <li>
+                <i class="fas fa-check"></i> Real-time performance feedback
+              </li>
+              <li><i class="fas fa-check"></i> Company-specific simulations</li>
+              <li><i class="fas fa-check"></i> Confidence scoring</li>
+            </ul>
+            <a href="#" class="btn btn-outline">Learn More</a>
+          </div>
+
+          <!-- Job Search Features -->
+          <div class="feature-card" data-category="job-search">
+            <div class="feature-icon">
+              <i class="fas fa-briefcase"></i>
+            </div>
+            <h3>Smart Job Matching</h3>
+            <p>
+              Intelligent job recommendations based on your profile and
+              preferences
+            </p>
+            <ul class="feature-list">
+              <li><i class="fas fa-check"></i> AI-powered job matching</li>
+              <li>
+                <i class="fas fa-check"></i> Salary insights & negotiation tips
+              </li>
+              <li><i class="fas fa-check"></i> Application tracking</li>
+              <li><i class="fas fa-check"></i> Interview scheduling</li>
+            </ul>
+            <a href="#" class="btn btn-outline">Learn More</a>
+          </div>
+
+          <div class="feature-card" data-category="job-search">
+            <div class="feature-icon">
+              <i class="fas fa-network-wired"></i>
+            </div>
+            <h3>Professional Network</h3>
+            <p>
+              Connect with mentors, peers, and industry professionals in your
+              field
+            </p>
+            <ul class="feature-list">
+              <li><i class="fas fa-check"></i> AI-recommended connections</li>
+              <li><i class="fas fa-check"></i> Mentor matching</li>
+              <li>
+                <i class="fas fa-check"></i> Industry groups & communities
+              </li>
+              <li><i class="fas fa-check"></i> Virtual networking events</li>
+            </ul>
+            <a href="#" class="btn btn-outline">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: Comparison Table -->
+    <section class="comparison-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Compare Our Solutions</h2>
+          <p>
+            See how Pathfinder AI stacks up against traditional career
+            development methods
+          </p>
+        </div>
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Pathfinder AI</th>
+              <th>Traditional Career Coaching</th>
+              <th>Online Courses Only</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Personalized Career Roadmap</td>
+              <td class="feature-check">✓ AI-Powered</td>
+              <td class="feature-check">✓ Manual</td>
+              <td class="feature-missing">✗ Not Available</td>
+            </tr>
+            <tr>
+              <td>Real-time Skill Assessment</td>
+              <td class="feature-check">✓ Continuous</td>
+              <td class="feature-missing">✗ Periodic</td>
+              <td class="feature-missing">✗ Limited</td>
+            </tr>
+            <tr>
+              <td>AI Mock Interviews</td>
+              <td class="feature-check">✓ Unlimited Practice</td>
+              <td class="feature-check">✓ Limited Sessions</td>
+              <td class="feature-missing">✗ Not Available</td>
+            </tr>
+            <tr>
+              <td>Job Market Insights</td>
+              <td class="feature-check">✓ Real-time Data</td>
+              <td class="feature-missing">✗ General Advice</td>
+              <td class="feature-missing">✗ Not Available</td>
+            </tr>
+            <tr>
+              <td>Personalized Learning Paths</td>
+              <td class="feature-check">✓ Adaptive</td>
+              <td class="feature-missing">✗ Fixed Curriculum</td>
+              <td class="feature-check">✓ Fixed</td>
+            </tr>
+            <tr>
+              <td>Cost</td>
+              <td class="feature-check">$$ Monthly Subscription</td>
+              <td class="feature-missing">$$$$ High Cost</td>
+              <td class="feature-check">$ Per Course</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- NEW: Success Stories -->
+    <section class="success-stories">
+      <div class="container">
+        <div class="section-header">
+          <h2>Success Stories</h2>
+          <p>
+            Hear from professionals who transformed their careers with
+            Pathfinder AI
+          </p>
+        </div>
+        <div class="stories-grid">
+          <div class="story-card">
+            <div class="story-quote">
+              "Pathfinder AI helped me transition from marketing to product
+              management in just 6 months. The personalized learning path and
+              mock interviews were game-changers!"
+            </div>
+            <div class="story-author">
+              <div class="author-avatar">SD</div>
+              <div class="author-info">
+                <h4>Sarah Developer</h4>
+                <p>Product Manager at Google</p>
+              </div>
+            </div>
+          </div>
+          <div class="story-card">
+            <div class="story-quote">
+              "As a career changer, I was overwhelmed by options. Pathfinder
+              AI's skills assessment identified my transferable skills and
+              created a clear path to software engineering."
+            </div>
+            <div class="story-author">
+              <div class="author-avatar">MJ</div>
+              <div class="author-info">
+                <h4>Mike Johnson</h4>
+                <p>Software Engineer at Meta</p>
+              </div>
+            </div>
+          </div>
+          <div class="story-card">
+            <div class="story-quote">
+              "The AI mock interviews gave me the confidence to ace my technical
+              interviews. I received offers from three FAANG companies thanks to
+              the targeted practice."
+            </div>
+            <div class="story-author">
+              <div class="author-avatar">AP</div>
+              <div class="author-info">
+                <h4>Alex Parker</h4>
+                <p>Data Scientist at Microsoft</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: Integration Partners -->
+    <section class="integrations-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Integrated with Leading Platforms</h2>
+          <p>Seamlessly connect with your favorite tools and platforms</p>
+        </div>
+        <div class="partners-grid">
+          <div class="partner-logo">
+            <div
+              style="
+                width: 100px;
+                height: 30px;
+                background: #4285f4;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                border-radius: 4px;
+              "
+            >
+              Google
+            </div>
+          </div>
+          <div class="partner-logo">
+            <div
+              style="
+                width: 100px;
+                height: 30px;
+                background: #1877f2;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                border-radius: 4px;
+              "
+            >
+              Meta
+            </div>
+          </div>
+          <div class="partner-logo">
+            <div
+              style="
+                width: 100px;
+                height: 30px;
+                background: #ff9900;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                border-radius: 4px;
+              "
+            >
+              Amazon
+            </div>
+          </div>
+          <div class="partner-logo">
+            <div
+              style="
+                width: 100px;
+                height: 30px;
+                background: #7fba00;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                border-radius: 4px;
+              "
+            >
+              Microsoft
+            </div>
+          </div>
+          <div class="partner-logo">
+            <div
+              style="
+                width: 100px;
+                height: 30px;
+                background: #000;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                border-radius: 4px;
+              "
+            >
+              GitHub
+            </div>
+          </div>
+          <div class="partner-logo">
+            <div
+              style="
+                width: 100px;
+                height: 30px;
+                background: #0a66c2;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                border-radius: 4px;
+              "
+            >
+              LinkedIn
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: Pricing Section -->
+    <section class="pricing-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Simple, Transparent Pricing</h2>
+          <p>Choose the plan that works best for your career journey</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="plan-name">Starter</div>
+            <div class="plan-price">$29</div>
+            <div class="plan-period">per month</div>
+            <ul class="plan-features">
+              <li><i class="fas fa-check"></i> Basic Career Assessment</li>
+              <li><i class="fas fa-check"></i> Limited Skill Tracking</li>
+              <li><i class="fas fa-check"></i> 5 Mock Interviews/Month</li>
+              <li><i class="fas fa-check"></i> Email Support</li>
+              <li><i class="fas fa-times"></i> Advanced Analytics</li>
+              <li><i class="fas fa-times"></i> 1-on-1 Mentor Matching</li>
+            </ul>
+            <a href="/auth/register" class="btn btn-outline">Get Started</a>
+          </div>
+          <div class="pricing-card featured">
+            <div class="plan-name">Professional</div>
+            <div class="plan-price">$59</div>
+            <div class="plan-period">per month</div>
+            <ul class="plan-features">
+              <li><i class="fas fa-check"></i> Advanced Career Assessment</li>
+              <li><i class="fas fa-check"></i> Comprehensive Skill Tracking</li>
+              <li><i class="fas fa-check"></i> Unlimited Mock Interviews</li>
+              <li><i class="fas fa-check"></i> Priority Support</li>
+              <li><i class="fas fa-check"></i> Advanced Analytics</li>
+              <li><i class="fas fa-check"></i> 1-on-1 Mentor Matching</li>
+            </ul>
+            <a href="/auth/register" class="btn btn-primary">Get Started</a>
+          </div>
+          <div class="pricing-card">
+            <div class="plan-name">Enterprise</div>
+            <div class="plan-price">Custom</div>
+            <div class="plan-period">contact us</div>
+            <ul class="plan-features">
+              <li><i class="fas fa-check"></i> Everything in Professional</li>
+              <li><i class="fas fa-check"></i> Team Management</li>
+              <li><i class="fas fa-check"></i> Custom Integrations</li>
+              <li><i class="fas fa-check"></i> Dedicated Account Manager</li>
+              <li><i class="fas fa-check"></i> Advanced Reporting</li>
+              <li><i class="fas fa-check"></i> API Access</li>
+            </ul>
+            <a href="/contact" class="btn btn-outline">Contact Sales</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: FAQ Section -->
+    <section class="faq-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Frequently Asked Questions</h2>
+          <p>Get answers to common questions about Pathfinder AI</p>
+        </div>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <button class="faq-question">
+              How does the AI career pathfinder work?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Our AI analyzes your skills, experience, interests, and market
+                trends to create personalized career recommendations. It
+                considers factors like salary potential, job market demand, and
+                your learning preferences to suggest the most suitable career
+                paths.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              Can I use Pathfinder AI for career switching?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Absolutely! Pathfinder AI is specifically designed to help
+                career changers. Our platform identifies transferable skills,
+                creates transition roadmaps, and provides the learning resources
+                needed to successfully switch careers.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              How accurate are the mock interviews?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Our AI mock interviews are trained on thousands of real
+                interview scenarios and provide realistic feedback on your
+                communication skills, technical knowledge, and problem-solving
+                approach. Users report 94% accuracy compared to human
+                interviewers.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              Is there a free trial available?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Yes! We offer a 14-day free trial for our Professional plan.
+                You'll get full access to all features during the trial period,
+                no credit card required.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              How often is the job market data updated?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Our job market data is updated in real-time from multiple
+                sources including job boards, company websites, and industry
+                reports. We process over 1 million data points daily to ensure
+                you have the most current insights.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: Feature Request Section -->
+    <section class="feature-request">
+      <div class="container">
+        <div class="section-header">
+          <h2>Have Feature Ideas?</h2>
+          <p>
+            We're constantly improving. Share your suggestions for new features!
+          </p>
+        </div>
+        <div class="request-form">
+          <form id="featureRequestForm">
+            <div class="form-group">
+              <label for="featureName">Feature Name</label>
+              <input
+                type="text"
+                id="featureName"
+                class="form-control"
+                placeholder="Enter feature name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="featureDescription">Feature Description</label>
+              <textarea
+                id="featureDescription"
+                class="form-control"
+                placeholder="Describe how this feature would work and why it would be valuable..."
+                required
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label for="userEmail">Your Email</label>
+              <input
+                type="email"
+                id="userEmail"
+                class="form-control"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%">
+              Submit Feature Request
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-column">
+            <h3>Pathfinder AI</h3>
+            <p>
+              Your AI-powered career development companion helping you navigate
+              your professional journey with confidence.
+            </p>
+          </div>
+          <div class="footer-column">
+            <h3>Product</h3>
+            <ul class="footer-links">
+              <li><a href="/features">Features</a></li>
+              <li><a href="/how-it-works">How It Works</a></li>
+              <li><a href="/pricing">Pricing</a></li>
+              <li><a href="/case-studies">Case Studies</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Resources</h3>
+            <ul class="footer-links">
+              <li><a href="/blog">Blog</a></li>
+              <li><a href="/career-guides">Career Guides</a></li>
+              <li><a href="/webinars">Webinars</a></li>
+              <li><a href="/help-center">Help Center</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Company</h3>
+            <ul class="footer-links">
+              <li><a href="/about">About Us</a></li>
+              <li><a href="/careers">Careers</a></li>
+              <li><a href="/contact">Contact</a></li>
+              <li><a href="/privacy">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2023 Pathfinder AI. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Feature tabs functionality
+      document.querySelectorAll(".feature-tab").forEach((tab) => {
+        tab.addEventListener("click", function () {
+          // Remove active class from all tabs
+          document
+            .querySelectorAll(".feature-tab")
+            .forEach((t) => t.classList.remove("active"));
+          // Add active class to clicked tab
+          this.classList.add("active");
+
+          const category = this.getAttribute("data-tab");
+          filterFeatures(category);
+        });
+      });
+
+      function filterFeatures(category) {
+        const features = document.querySelectorAll(".feature-card");
+
+        features.forEach((feature) => {
+          if (
+            category === "all" ||
+            feature.getAttribute("data-category") === category
+          ) {
+            feature.style.display = "block";
+          } else {
+            feature.style.display = "none";
+          }
+        });
+      }
+
+      // FAQ functionality
+      document.querySelectorAll(".faq-question").forEach((question) => {
+        question.addEventListener("click", function () {
+          const item = this.parentElement;
+          const isActive = item.classList.contains("active");
+
+          // Close all FAQ items
+          document.querySelectorAll(".faq-item").forEach((faq) => {
+            faq.classList.remove("active");
+          });
+
+          // Open clicked item if it wasn't active
+          if (!isActive) {
+            item.classList.add("active");
+          }
+        });
+      });
+
+      // Feature request form
+      document
+        .getElementById("featureRequestForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // In a real application, this would send data to a server
+          const featureName = document.getElementById("featureName").value;
+          alert(
+            `Thank you for your feature request: "${featureName}"! We'll review it and consider adding it to our roadmap.`
+          );
+
+          // Reset form
+          this.reset();
+        });
+
+      // Animate stats on scroll
+      function animateStats() {
+        const stats = document.querySelectorAll(".stat-value");
+        stats.forEach((stat) => {
+          const value = parseInt(stat.textContent);
+          if (!isNaN(value)) {
+            animateValue(stat, 0, value, 2000);
+          }
+        });
+      }
+
+      function animateValue(element, start, end, duration) {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+          if (!startTimestamp) startTimestamp = timestamp;
+          const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+
+          if (
+            element.textContent.includes("+") ||
+            element.textContent.includes("x")
+          ) {
+            element.textContent =
+              (progress * (end - start) + start).toFixed(1) +
+              element.textContent.slice(-1);
+          } else {
+            element.textContent = Math.floor(progress * (end - start) + start);
+          }
+
+          if (progress < 1) {
+            window.requestAnimationFrame(step);
+          }
+        };
+        window.requestAnimationFrame(step);
+      }
+
+      // Intersection Observer for stats animation
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateStats();
+            observer.unobserve(entry.target);
+          }
+        });
+      });
+
+      observer.observe(document.querySelector(".stats-section"));
+    </script>
+  </body>
+</html>

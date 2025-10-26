@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #4361ee;
+        --primary-light: #4895ef;
+        --secondary: #3f37c9;
+        --success: #4cc9f0;
+        --danger: #f72585;
+        --warning: #f8961e;
+        --info: #4cc9f0;
+        --dark: #212529;
+        --light: #f8f9fa;
+        --gray: #6c757d;
+        --gray-light: #e9ecef;
+        --white: #ffffff;
+        --sidebar-width: 250px;
+        --header-height: 70px;
+        --border-radius: 12px;
+        --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #f5f7fb;
+        color: var(--dark);
+        line-height: 1.6;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      /* Header Styles */
+      header {
+        background: var(--white);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        height: var(--header-height);
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: var(--primary);
+      }
+
+      .logo i {
+        margin-right: 10px;
+        font-size: 1.8rem;
+      }
+
+      .user-menu {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        background: var(--primary);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+      }
+
+      /* Dashboard Layout */
+      .dashboard {
+        display: flex;
+        margin-top: var(--header-height);
+        min-height: calc(100vh - var(--header-height));
+      }
+
+      /* Sidebar Styles */
+      .sidebar {
+        width: var(--sidebar-width);
+        background: var(--white);
+        box-shadow: var(--box-shadow);
+        position: fixed;
+        left: 0;
+        top: var(--header-height);
+        height: calc(100vh - var(--header-height));
+        overflow-y: auto;
+        transition: var(--transition);
+        z-index: 999;
+      }
+
+      .sidebar-menu {
+        list-style: none;
+        padding: 20px 0;
+      }
+
+      .sidebar-menu li {
+        margin-bottom: 5px;
+      }
+
+      .sidebar-menu a {
+        display: flex;
+        align-items: center;
+        padding: 12px 20px;
+        color: var(--dark);
+        text-decoration: none;
+        transition: var(--transition);
+        border-left: 3px solid transparent;
+      }
+
+      .sidebar-menu a:hover {
+        background: var(--gray-light);
+        color: var(--primary);
+      }
+
+      .sidebar-menu a.active {
+        background: rgba(67, 97, 238, 0.1);
+        color: var(--primary);
+        border-left-color: var(--primary);
+      }
+
+      .sidebar-menu i {
+        margin-right: 12px;
+        width: 20px;
+        text-align: center;
+      }
+
+      /* Main Content */
+      .main-content {
+        flex: 1;
+        margin-left: var(--sidebar-width);
+        padding: 30px;
+        transition: var(--transition);
+      }
+
+      .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+
+      .dashboard-header h1 {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: var(--dark);
+      }
+
+      .header-actions {
+        display: flex;
+        gap: 15px;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        border-radius: var(--border-radius);
+        border: none;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: var(--secondary);
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 1px solid var(--primary);
+        color: var(--primary);
+      }
+
+      .btn-outline:hover {
+        background: rgba(67, 97, 238, 0.1);
+      }
+
+      /* AI Career Guidance Specific Styles */
+      .ai-assessment-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: var(--border-radius);
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: var(--box-shadow);
+      }
+
+      .ai-assessment-card h2 {
+        margin-bottom: 15px;
+        font-size: 1.5rem;
+      }
+
+      .ai-assessment-card p {
+        margin-bottom: 20px;
+        opacity: 0.9;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: white;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 1rem 1.2rem;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: var(--transition);
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .form-input::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: white;
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .career-path-detail {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 30px;
+        box-shadow: var(--box-shadow);
+        margin-bottom: 30px;
+      }
+
+      .confidence-meter {
+        background: rgba(67, 97, 238, 0.1);
+        border-radius: 20px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+
+      .confidence-fill {
+        height: 10px;
+        background: var(--primary);
+        border-radius: 5px;
+        transition: width 1s ease;
+      }
+
+      .role-card {
+        background: white;
+        border-radius: var(--border-radius);
+        padding: 20px;
+        margin: 15px 0;
+        border-left: 4px solid var(--primary);
+        transition: var(--transition);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .role-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .match-score {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      .milestone-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .milestone-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+      }
+
+      .milestone-skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 15px 0;
+      }
+
+      .skill-tag {
+        background: rgba(67, 97, 238, 0.1);
+        color: var(--primary);
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        transition: var(--transition);
+      }
+
+      .skill-tag:hover {
+        background: rgba(67, 97, 238, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .path-overview {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .overview-card {
+        background: var(--light);
+        padding: 20px;
+        border-radius: var(--border-radius);
+        text-align: center;
+        transition: var(--transition);
+      }
+
+      .overview-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .overview-card .value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 5px;
+      }
+
+      .overview-card .label {
+        color: var(--gray);
+        font-size: 0.9rem;
+      }
+
+      .milestone-card {
+        background: var(--white);
+        border: 2px solid var(--gray-light);
+        border-radius: var(--border-radius);
+        padding: 25px;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 20px;
+      }
+
+      .milestone-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .milestone-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .ai-loading {
+        text-align: center;
+        padding: 40px;
+        background: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+      }
+
+      .ai-thinking {
+        font-size: 1.2rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+      }
+
+      .pulse {
+        animation: pulse 1.5s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      .progress-bar {
+        height: 8px;
+        background: var(--gray-light);
+        border-radius: 4px;
+        flex: 1;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: var(--primary);
+        border-radius: 4px;
+        transition: width 0.5s ease;
+      }
+
+      /* Mobile Menu Toggle */
+      .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: var(--primary);
+        cursor: pointer;
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 992px) {
+        .sidebar {
+          transform: translateX(-100%);
+        }
+
+        .sidebar.active {
+          transform: translateX(0);
+        }
+
+        .main-content {
+          margin-left: 0;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .dashboard-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 15px;
+        }
+
+        .header-actions {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .milestone-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+
+        .path-overview {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .milestone-actions {
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .path-overview {
+          grid-template-columns: 1fr;
+        }
+
+        .main-content {
+          padding: 20px 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="logo">
+            <i class="fas fa-route"></i>
+            <span>Pathfinder AI</span>
+          </div>
+          <div class="user-menu">
+            <span>Welcome, <%= user.name %></span>
+            <div class="user-avatar"><%= user.avatar %></div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <div class="dashboard">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <ul class="sidebar-menu">
+          <li>
+            <a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a>
+          </li>
+          <li>
+            <a href="/career-path"><i class="fas fa-map"></i> Career Path</a>
+          </li>
+          <li>
+            <a href="/career-guidance" class="active"
+              ><i class="fas fa-robot"></i> AI Career Guide</a
+            >
+          </li>
+          <li>
+            <a href="/skill-builder"
+              ><i class="fas fa-graduation-cap"></i> Skill Builder</a
+            >
+          </li>
+          <li>
+            <a href="/projects"
+              ><i class="fas fa-project-diagram"></i> Projects</a
+            >
+          </li>
+          <li>
+            <a href="/mock-interview"
+              ><i class="fas fa-comments"></i> Mock Interview</a
+            >
+          </li>
+          <li>
+            <a href="/talent-scout"
+              ><i class="fas fa-bullhorn"></i> Talent Scout</a
+            >
+          </li>
+          <li>
+            <a href="/community"><i class="fas fa-users"></i> Community</a>
+          </li>
+          <li>
+            <a href="/jobs"><i class="fas fa-briefcase"></i> Job Board</a>
+          </li>
+          <li>
+            <a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="dashboard-header">
+          <div>
+            <h1>AI Career Guidance</h1>
+            <p>
+              Get personalized career recommendations powered by artificial
+              intelligence
+            </p>
+          </div>
+          <div class="header-actions">
+            <button
+              class="btn btn-outline"
+              onclick="window.location.href='/career-path'"
+            >
+              <i class="fas fa-arrow-left"></i> Back to Career Path
+            </button>
+          </div>
+        </div>
+
+        <div class="ai-assessment-card">
+          <h2><i class="fas fa-robot"></i> AI Career Assessment</h2>
+          <p>
+            Tell us about your skills and interests to get personalized career
+            recommendations
+          </p>
+
+          <form id="aiAssessmentForm">
+            <div class="form-group">
+              <label class="form-label">Your Skills (comma separated)</label>
+              <input
+                type="text"
+                id="userSkills"
+                placeholder="JavaScript, React, Node.js, Python, HTML, CSS..."
+                class="form-input"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Your Interests</label>
+              <input
+                type="text"
+                id="userInterests"
+                placeholder="Web Development, AI, Data Science, UI/UX, Mobile Apps..."
+                class="form-input"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Career Goals</label>
+              <select id="careerGoals" class="form-input" required>
+                <option value="">Select your goal</option>
+                <option value="job_ready">Get Job Ready (3-6 months)</option>
+                <option value="career_switch">
+                  Career Switch (6-12 months)
+                </option>
+                <option value="skill_advancement">
+                  Skill Advancement (1-3 months)
+                </option>
+                <option value="senior_role">
+                  Senior Role Preparation (12+ months)
+                </option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Experience Level</label>
+              <select id="experienceLevel" class="form-input" required>
+                <option value="">Select your experience</option>
+                <option value="beginner">Beginner (0-1 years)</option>
+                <option value="intermediate">Intermediate (1-3 years)</option>
+                <option value="advanced">Advanced (3+ years)</option>
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              style="background: white; color: #667eea"
+            >
+              <i class="fas fa-brain"></i> Get AI Recommendations
+            </button>
+          </form>
+        </div>
+
+        <div id="aiLoading" class="ai-loading" style="display: none">
+          <div class="ai-thinking">
+            <i class="fas fa-robot pulse"></i> AI is analyzing your profile...
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%"></div>
+          </div>
+          <p>
+            Our AI is evaluating your skills, interests, and goals to create the
+            perfect career path for you.
+          </p>
+        </div>
+
+        <div id="aiResults" style="display: none">
+          <!-- AI Results will be populated here -->
+        </div>
+      </main>
+    </div>
+
+    <script>
+      // Mobile menu toggle
+      document
+        .getElementById("menuToggle")
+        .addEventListener("click", function () {
+          document.getElementById("sidebar").classList.toggle("active");
+        });
+
+      // AI Assessment Form Handler
+      document
+        .getElementById("aiAssessmentForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const skills = document
+            .getElementById("userSkills")
+            .value.split(",")
+            .map((s) => s.trim())
+            .filter((s) => s);
+          const interests = document
+            .getElementById("userInterests")
+            .value.split(",")
+            .map((s) => s.trim())
+            .filter((s) => s);
+          const goals = document.getElementById("careerGoals").value;
+          const experience = document.getElementById("experienceLevel").value;
+
+          if (
+            skills.length === 0 ||
+            interests.length === 0 ||
+            !goals ||
+            !experience
+          ) {
+            alert("Please fill in all fields");
+            return;
+          }
+
+          // Show loading
+          document.getElementById("aiLoading").style.display = "block";
+          document.getElementById("aiResults").style.display = "none";
+
+          // Simulate progress animation
+          const progressFill = document.querySelector(".progress-fill");
+          let progress = 0;
+          const progressInterval = setInterval(() => {
+            progress += Math.random() * 10;
+            if (progress > 90) progress = 90;
+            progressFill.style.width = progress + "%";
+          }, 200);
+
+          try {
+            const response = await fetch("/api/ai/assessment", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                skills,
+                interests,
+                goals,
+                experience,
+                education: "bachelor",
+              }),
+            });
+
+            const result = await response.json();
+
+            clearInterval(progressInterval);
+            progressFill.style.width = "100%";
+
+            setTimeout(() => {
+              if (result.success) {
+                displayAIResults(result.assessment);
+              } else {
+                alert("AI assessment failed: " + result.message);
+              }
+              document.getElementById("aiLoading").style.display = "none";
+            }, 500);
+          } catch (error) {
+            clearInterval(progressInterval);
+            console.error("AI Assessment error:", error);
+            alert("Failed to get AI recommendations. Please try again.");
+            document.getElementById("aiLoading").style.display = "none";
+          }
+        });
+
+      function displayAIResults(assessment) {
+        const resultsContainer = document.getElementById("aiResults");
+        resultsContainer.style.display = "block";
+
+        const confidencePercent = Math.round(assessment.confidenceScore * 100);
+
+        resultsContainer.innerHTML = `
+                <div class="career-path-detail">
+                    <h2>🎯 AI Career Recommendations</h2>
+                    
+                    <div class="confidence-meter">
+                        <h3>AI Confidence Score: ${confidencePercent}%</h3>
+                        <div class="progress-bar">
+                            <div class="confidence-fill" style="width: ${confidencePercent}%"></div>
+                        </div>
+                        <p>Based on analysis of your skills, interests, and current market trends</p>
+                    </div>
+
+                    <h3>💼 Top Career Matches:</h3>
+                    ${assessment.recommendedRoles
+                      .map(
+                        (role) => `
+                        <div class="role-card">
+                            <div class="milestone-header">
+                                <div class="milestone-title">${role.role}</div>
+                                <div class="match-score">${Math.round(
+                                  role.score * 100
+                                )}% Match</div>
+                            </div>
+                            <p><strong>Demand:</strong> ${
+                              role.details.demand
+                            } | <strong>Salary Range:</strong> ${
+                          role.details.salaryRange
+                        }</p>
+                            <div class="milestone-skills">
+                                <strong>Key Skills:</strong>
+                                ${role.details.requiredSkills
+                                  .map(
+                                    (skill) =>
+                                      `<span class="skill-tag">${skill}</span>`
+                                  )
+                                  .join("")}
+                            </div>
+                            <div class="milestone-actions">
+                                <button class="btn btn-primary" onclick="exploreCareer('${
+                                  role.role
+                                }')">
+                                    <i class="fas fa-search"></i> Explore This Path
+                                </button>
+                                <button class="btn btn-outline" onclick="viewSkillGaps('${
+                                  role.role
+                                }')">
+                                    <i class="fas fa-chart-line"></i> Skill Gaps
+                                </button>
+                            </div>
+                        </div>
+                    `
+                      )
+                      .join("")}
+
+                    <h3>📚 Recommended Learning Path</h3>
+                    ${
+                      assessment.learningPath.length > 0
+                        ? assessment.learningPath
+                            .map(
+                              (module, index) => `
+                        <div class="milestone-card ${
+                          index === 0 ? "current" : "upcoming"
+                        }">
+                            <div class="milestone-header">
+                                <div class="milestone-title">${
+                                  module.module
+                                }</div>
+                                <div class="milestone-status">${
+                                  module.duration
+                                }</div>
+                            </div>
+                            <p><strong>Skills Covered:</strong> ${module.skills.join(
+                              ", "
+                            )}</p>
+                            <p><strong>Difficulty:</strong> ${
+                              module.difficulty
+                            } | <strong>Priority:</strong> ${
+                                module.priority
+                              }</p>
+                            <div class="milestone-skills">
+                                ${module.resources
+                                  .map(
+                                    (resource) =>
+                                      `<span class="skill-tag">📚 ${resource}</span>`
+                                  )
+                                  .join("")}
+                            </div>
+                            <div class="milestone-actions">
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-play"></i> Start Learning
+                                </button>
+                            </div>
+                        </div>
+                    `
+                            )
+                            .join("")
+                        : "<p>No specific learning path recommended based on your current profile.</p>"
+                    }
+
+                    <h3>💡 Market Insights</h3>
+                    <div class="path-overview">
+                        <div class="overview-card">
+                            <div class="value">${
+                              assessment.marketInsights.demand
+                            }</div>
+                            <div class="label">Market Demand</div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="value">${
+                              assessment.marketInsights.averageSalary
+                            }</div>
+                            <div class="label">Average Salary</div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="value">${
+                              assessment.marketInsights.growth
+                            }</div>
+                            <div class="label">Growth Rate</div>
+                        </div>
+                    </div>
+
+                    <div class="milestone-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                        <div class="milestone-header">
+                            <div class="milestone-title" style="color: white;">🚀 Next Steps</div>
+                        </div>
+                        <p>Based on your AI assessment, here are your recommended next steps:</p>
+                        <ul style="margin: 15px 0; padding-left: 20px;">
+                            <li>Focus on the highest priority skills in your learning path</li>
+                            <li>Start with the first module to build momentum</li>
+                            <li>Set up weekly learning goals and track your progress</li>
+                            <li>Join relevant communities and networking groups</li>
+                        </ul>
+                        <div class="milestone-actions">
+                            <button class="btn" style="background: white; color: #667eea;" onclick="saveAssessment()">
+                                <i class="fas fa-save"></i> Save Assessment
+                            </button>
+                            <button class="btn btn-outline" style="border-color: white; color: white;" onclick="shareAssessment()">
+                                <i class="fas fa-share"></i> Share Results
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+        // Animate progress bars
+        setTimeout(() => {
+          document.querySelectorAll(".confidence-fill").forEach((fill) => {
+            const width = fill.style.width;
+            fill.style.width = "0%";
+            setTimeout(() => {
+              fill.style.width = width;
+            }, 100);
+          });
+        }, 500);
+      }
+
+      // Helper functions
+      function exploreCareer(role) {
+        alert(
+          `Exploring career path: ${role}\n\nThis would take you to a detailed page about ${role} career path.`
+        );
+      }
+
+      function viewSkillGaps(role) {
+        alert(
+          `Viewing skill gaps for: ${role}\n\nThis would show you exactly what skills you need to develop for this role.`
+        );
+      }
+
+      function saveAssessment() {
+        alert(
+          "Assessment saved to your profile! You can revisit these recommendations anytime."
+        );
+      }
+
+      function shareAssessment() {
+        alert(
+          "Share feature would generate a link to share your career assessment results."
+        );
+      }
+
+      // Auto-fill form with user's existing skills if available
+      document.addEventListener("DOMContentLoaded", function () {
+        const userSkills = "<%= user.profile.skills %>";
+        if (userSkills && userSkills !== "[]") {
+          const skillsArray = userSkills.replace(/[\[\]']/g, "").split(",");
+          if (skillsArray.length > 0 && skillsArray[0].trim() !== "") {
+            document.getElementById("userSkills").value =
+              skillsArray.join(", ");
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

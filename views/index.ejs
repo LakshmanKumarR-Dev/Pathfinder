@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-route"></i>
+                    <span>Pathfinder AI</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/features">Features</a></li>
+                    <li><a href="/how-it-works">How It Works</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <% if (user) { %>
+                        <a href="/dashboard" class="btn btn-outline">Dashboard</a>
+                        <a href="/logout" class="btn btn-primary">Logout</a>
+                    <% } else { %>
+                        <a href="/auth/login" class="btn btn-outline">Login</a>
+                        <a href="/auth/register" class="btn btn-primary">Get Started</a>
+                    <% } %>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Bridge the Gap Between University and Industry</h1>
+                    <p>Pathfinder AI connects students with personalized career paths, industry projects, and alumni mentors through an intelligent ecosystem that accelerates career readiness.</p>
+                    <div class="cta-buttons">
+                        <% if (user) { %>
+                            <a href="/dashboard" class="btn btn-primary">Go to Dashboard</a>
+                        <% } else { %>
+                            <a href="/auth/register" class="btn btn-primary">Start Your Journey</a>
+                            <a href="#features" class="btn btn-outline">Learn More</a>
+                        <% } %>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="/images/logo.png" alt="Pathfinder AI Dashboard" style="border-radius: 220px;background-color: whitesmoke;margin-left: 100px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Revolutionizing Career Development</h2>
+                <p>Our AI-powered platform integrates all aspects of career preparation into one seamless experience</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Career Pathing</h3>
+                    <p>Personalized step-by-step roadmap based on your goals, skills, and market demand.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>AI Skill-Builder</h3>
+                    <p>Identify skill gaps and get curated learning resources to bridge them effectively.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3>Project Incubator</h3>
+                    <p>Work on real industry challenges and build a portfolio that stands out to employers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>AI Mentorship Suite</h3>
+                    <p>Connect with alumni mentors and practice with AI-powered mock interviews.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Talent Scout Portal</h3>
+                    <p>Get matched with top employers based on your validated skills and project performance.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Community Feed</h3>
+                    <p>Stay updated with job postings, industry events, and advice from alumni and companies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>How Pathfinder AI Works</h2>
+                <p>From student to industry-ready professional in four simple steps</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Set Your Goals</h3>
+                    <p>Define your career aspirations and let our AI analyze your current skills.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Build Your Skills</h3>
+                    <p>Follow personalized learning paths and work on real industry projects.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Connect & Practice</h3>
+                    <p>Get mentorship from alumni and practice with AI-powered mock interviews.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Land Your Dream Job</h3>
+                    <p>Get matched with top employers through our Talent Scout portal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Success Stories</h2>
+                <p>Hear from students and recruiters who have transformed their career journeys</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Pathfinder AI completely changed my career trajectory. The AI career path helped me identify exactly what skills I needed, and the project incubator gave me real experience that impressed my current employer."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SJ</div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Software Engineer at TechCorp</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "As a recruiter, finding qualified candidates used to be like finding a needle in a haystack. With Pathfinder AI's Talent Scout portal, I get pre-vetted, industry-ready candidates who have already proven their skills."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MR</div>
+                        <div class="author-info">
+                            <h4>Michael Roberts</h4>
+                            <p>Talent Acquisition at InnovateInc</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "The AI mock interviews were a game-changer for me. Practicing with the AI that was tailored to specific companies helped me land my dream job at a FAANG company right after graduation."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AD</div>
+                        <div class="author-info">
+                            <h4>Alex Davis</h4>
+                            <p>Data Scientist at DataFlow</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Transform Your Career Journey?</h2>
+            <p>Join thousands of students and alumni who are already bridging the gap between education and industry with Pathfinder AI.</p>
+            <div class="cta-buttons">
+                <% if (user) { %>
+                    <a href="/dashboard" class="btn btn-primary">Go to Dashboard</a>
+                <% } else { %>
+                    <a href="/auth/register" class="btn btn-primary">Get Started For Free</a>
+                    <a href="/auth/login" class="btn btn-outline">Sign In</a>
+                <% } %>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Pathfinder AI</h3>
+                    <p>Bridging the gap between university talent and industry needs through AI-powered career development.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Platform</h3>
+                    <ul class="footer-links">
+                        <li><a href="#features">AI Career Pathing</a></li>
+                        <li><a href="#features">Project Incubator</a></li>
+                        <li><a href="#features">Mentorship Suite</a></li>
+                        <li><a href="#features">Talent Scout</a></li>
+                        <li><a href="#features">Skill Builder</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Webinars</a></li>
+                        <li><a href="#">Events</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Partners</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Pathfinder AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

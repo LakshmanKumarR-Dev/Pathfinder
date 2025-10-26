@@ -1,0 +1,3276 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pathfinder AI - Alumni Network</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      :root {
+        --primary: #4361ee;
+        --primary-light: #4895ef;
+        --secondary: #3f37c9;
+        --success: #4cc9f0;
+        --danger: #f72585;
+        --warning: #f8961e;
+        --info: #4cc9f0;
+        --dark: #212529;
+        --light: #f8f9fa;
+        --gray: #6c757d;
+        --gray-light: #e9ecef;
+        --white: #ffffff;
+        --sidebar-width: 250px;
+        --header-height: 70px;
+        --border-radius: 12px;
+        --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #f5f7fb;
+        color: var(--dark);
+        line-height: 1.6;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      /* Header Styles */
+      header {
+        background: var(--white);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        height: var(--header-height);
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: var(--primary);
+      }
+
+      .logo i {
+        margin-right: 10px;
+        font-size: 1.8rem;
+      }
+
+      .user-menu {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        background: var(--primary);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+      }
+
+      /* Dashboard Layout */
+      .dashboard {
+        display: flex;
+        margin-top: var(--header-height);
+        min-height: calc(100vh - var(--header-height));
+      }
+
+      /* Sidebar Styles */
+      .sidebar {
+        width: var(--sidebar-width);
+        background: var(--white);
+        box-shadow: var(--box-shadow);
+        position: fixed;
+        left: 0;
+        top: var(--header-height);
+        height: calc(100vh - var(--header-height));
+        overflow-y: auto;
+        transition: var(--transition);
+        z-index: 999;
+      }
+
+      .sidebar-menu {
+        list-style: none;
+        padding: 20px 0;
+      }
+
+      .sidebar-menu li {
+        margin-bottom: 5px;
+      }
+
+      .sidebar-menu a {
+        display: flex;
+        align-items: center;
+        padding: 12px 20px;
+        color: var(--dark);
+        text-decoration: none;
+        transition: var(--transition);
+        border-left: 3px solid transparent;
+      }
+
+      .sidebar-menu a:hover {
+        background: var(--gray-light);
+        color: var(--primary);
+      }
+
+      .sidebar-menu a.active {
+        background: rgba(67, 97, 238, 0.1);
+        color: var(--primary);
+        border-left-color: var(--primary);
+      }
+
+      .sidebar-menu i {
+        margin-right: 12px;
+        width: 20px;
+        text-align: center;
+      }
+
+      /* Main Content */
+      .main-content {
+        flex: 1;
+        margin-left: var(--sidebar-width);
+        padding: 30px;
+        transition: var(--transition);
+      }
+
+      .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+
+      .dashboard-header h1 {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: var(--dark);
+      }
+
+      .header-actions {
+        display: flex;
+        gap: 15px;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        border-radius: var(--border-radius);
+        border: none;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: var(--secondary);
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 1px solid var(--primary);
+        color: var(--primary);
+      }
+
+      .btn-outline:hover {
+        background: rgba(67, 97, 238, 0.1);
+      }
+
+      /* Stats Grid */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .stat-card {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 20px;
+        box-shadow: var(--box-shadow);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .stat-card h3 {
+        font-size: 0.9rem;
+        color: var(--gray);
+        margin-bottom: 10px;
+        font-weight: 500;
+      }
+
+      .stat-card .value {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .stat-card p {
+        font-size: 0.85rem;
+        color: var(--gray);
+      }
+
+      /* Dashboard Grid */
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      /* Skills Graph Section */
+      .skills-section {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 25px;
+        box-shadow: var(--box-shadow);
+        margin-bottom: 30px;
+      }
+
+      .skills-section h2 {
+        margin-bottom: 20px;
+        font-size: 1.4rem;
+        font-weight: 600;
+      }
+
+      .chart-container {
+        height: 300px;
+        position: relative;
+      }
+
+      /* Activity Feed */
+      .activity-feed {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 25px;
+        box-shadow: var(--box-shadow);
+      }
+
+      .activity-feed h2 {
+        margin-bottom: 20px;
+        font-size: 1.4rem;
+        font-weight: 600;
+      }
+
+      .activity-list {
+        list-style: none;
+      }
+
+      .activity-item {
+        display: flex;
+        align-items: flex-start;
+        padding: 15px 0;
+        border-bottom: 1px solid var(--gray-light);
+      }
+
+      .activity-item:last-child {
+        border-bottom: none;
+      }
+
+      .activity-icon {
+        width: 40px;
+        height: 40px;
+        background: rgba(67, 97, 238, 0.1);
+        color: var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        flex-shrink: 0;
+      }
+
+      .activity-content h4 {
+        font-size: 0.95rem;
+        margin-bottom: 5px;
+      }
+
+      .activity-content p {
+        font-size: 0.85rem;
+        color: var(--gray);
+      }
+
+      .activity-time {
+        font-size: 0.75rem;
+        color: var(--gray);
+        margin-top: 5px;
+      }
+
+      /* Mentor Card */
+      .mentor-card {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 25px;
+        box-shadow: var(--box-shadow);
+        text-align: center;
+      }
+
+      .mentor-card h2 {
+        margin-bottom: 20px;
+        font-size: 1.4rem;
+        font-weight: 600;
+      }
+
+      .mentor-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: var(--primary);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        font-weight: 600;
+        margin: 0 auto 15px;
+      }
+
+      .mentor-name {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      .mentor-role {
+        color: var(--gray);
+        margin-bottom: 15px;
+        font-size: 0.9rem;
+      }
+
+      .mentor-stats {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 20px;
+      }
+
+      .mentor-stat {
+        text-align: center;
+      }
+
+      .mentor-stat .value {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .mentor-stat .label {
+        font-size: 0.75rem;
+        color: var(--gray);
+      }
+
+      /* Alumni Network Section */
+      .alumni-section {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 25px;
+        box-shadow: var(--box-shadow);
+        margin-bottom: 30px;
+      }
+
+      .alumni-section h2 {
+        margin-bottom: 20px;
+        font-size: 1.4rem;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .alumni-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .alumni-card {
+        background: var(--white);
+        border: 1px solid var(--gray-light);
+        border-radius: var(--border-radius);
+        padding: 20px;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .alumni-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        border-color: var(--primary);
+      }
+
+      .alumni-card.high-match {
+        border-left: 4px solid var(--success);
+      }
+
+      .alumni-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+
+      .alumni-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+      }
+
+      .alumni-info {
+        flex: 1;
+      }
+
+      .alumni-name {
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: var(--dark);
+      }
+
+      .alumni-role {
+        color: var(--primary);
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+      }
+
+      .alumni-company {
+        color: var(--gray);
+        font-size: 0.8rem;
+      }
+
+      .match-score {
+        background: var(--success);
+        color: white;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        position: absolute;
+        top: 15px;
+        right: 15px;
+      }
+
+      .alumni-skills {
+        margin-bottom: 15px;
+      }
+
+      .alumni-skills h4 {
+        font-size: 0.8rem;
+        color: var(--gray);
+        margin-bottom: 8px;
+      }
+
+      .skills-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .skill-tag {
+        background: rgba(67, 97, 238, 0.1);
+        color: var(--primary);
+        padding: 3px 8px;
+        border-radius: 12px;
+        font-size: 0.7rem;
+        font-weight: 500;
+      }
+
+      .alumni-actions {
+        display: flex;
+        gap: 8px;
+        border-top: 1px solid var(--gray-light);
+        padding-top: 15px;
+      }
+
+      .alumni-actions .btn {
+        flex: 1;
+        padding: 8px 12px;
+        font-size: 0.8rem;
+      }
+
+      .btn-connect {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-video {
+        background: var(--success);
+        color: white;
+      }
+
+      .availability {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.7rem;
+        color: var(--success);
+        margin-top: 8px;
+      }
+
+      .online-dot {
+        width: 6px;
+        height: 6px;
+        background: var(--success);
+        border-radius: 50%;
+      }
+
+      /* Chat Modal */
+      .chat-modal {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 350px;
+        height: 500px;
+        background: var(--white);
+        border-radius: var(--border-radius);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        display: flex;
+        flex-direction: column;
+        z-index: 1001;
+        transition: var(--transition);
+        transform: translateY(100%);
+        opacity: 0;
+      }
+
+      .chat-modal.active {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .chat-header {
+        background: var(--primary);
+        color: white;
+        padding: 15px;
+        border-radius: var(--border-radius) var(--border-radius) 0 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .chat-header-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .chat-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: white;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .chat-controls {
+        display: flex;
+        gap: 10px;
+      }
+
+      .chat-controls button {
+        background: none;
+        border: none;
+        color: white;
+        cursor: pointer;
+        font-size: 0.9rem;
+      }
+
+      .chat-messages {
+        flex: 1;
+        padding: 15px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .message {
+        max-width: 80%;
+        padding: 10px 15px;
+        border-radius: 18px;
+        position: relative;
+        font-size: 0.9rem;
+      }
+
+      .message.sent {
+        align-self: flex-end;
+        background: var(--primary);
+        color: white;
+        border-bottom-right-radius: 5px;
+      }
+
+      .message.received {
+        align-self: flex-start;
+        background: var(--light);
+        color: var(--dark);
+        border-bottom-left-radius: 5px;
+      }
+
+      .message-time {
+        font-size: 0.7rem;
+        opacity: 0.7;
+        margin-top: 5px;
+        text-align: right;
+      }
+
+      .chat-input {
+        padding: 15px;
+        border-top: 1px solid var(--gray-light);
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .chat-input input {
+        flex: 1;
+        padding: 10px 15px;
+        border: 1px solid var(--gray-light);
+        border-radius: 25px;
+        font-size: 0.9rem;
+      }
+
+      .chat-input button {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: none;
+        background: var(--primary);
+        color: white;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .chat-input button:hover {
+        background: var(--secondary);
+      }
+
+      .typing-indicator {
+        padding: 10px;
+        font-size: 0.8rem;
+        color: var(--gray);
+        font-style: italic;
+      }
+
+      /* Video Call Modal */
+      .video-call-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--dark);
+        z-index: 1002;
+        display: flex;
+        flex-direction: column;
+        transition: var(--transition);
+        transform: scale(0.9);
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .video-call-modal.active {
+        transform: scale(1);
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .call-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+
+      .call-info h1 {
+        margin-bottom: 5px;
+        font-size: 1.5rem;
+      }
+
+      .call-status {
+        color: var(--success);
+        font-weight: 500;
+      }
+
+      .call-duration {
+        color: #ccc;
+      }
+
+      .video-grid {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 20px;
+        padding: 20px;
+        height: calc(100vh - 140px);
+      }
+
+      .main-video {
+        background: #000;
+        border-radius: var(--border-radius);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .video-element {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .video-overlay {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        color: white;
+      }
+
+      .participant-name {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .participants-list {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: var(--border-radius);
+        padding: 20px;
+        flex: 1;
+      }
+
+      .participant-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: var(--border-radius);
+        margin-bottom: 10px;
+        color: white;
+      }
+
+      .participant-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+      }
+
+      .participant-info {
+        flex: 1;
+      }
+
+      .participant-name {
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+
+      .participant-role {
+        font-size: 0.8rem;
+        color: #ccc;
+      }
+
+      .chat-panel {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: var(--border-radius);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .chat-messages {
+        flex: 1;
+        overflow-y: auto;
+        margin-bottom: 15px;
+        max-height: 200px;
+      }
+
+      .chat-message {
+        padding: 10px;
+        margin-bottom: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: var(--border-radius);
+        font-size: 0.9rem;
+        color: white;
+      }
+
+      .chat-input {
+        display: flex;
+        gap: 10px;
+      }
+
+      .chat-input input {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        border-radius: var(--border-radius);
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+
+      .chat-input button {
+        padding: 10px 15px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+      }
+
+      .screen-share {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+      }
+
+      .call-controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .control-btn {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+      }
+
+      .control-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .control-btn.end-call {
+        background: var(--danger);
+      }
+
+      .control-btn.end-call:hover {
+        background: #e74c3c;
+      }
+
+      .control-btn.active {
+        background: var(--primary);
+      }
+
+      /* Enhanced Features */
+      .search-filter-container {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+      }
+
+      .search-box {
+        flex: 1;
+        min-width: 300px;
+        position: relative;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 12px 15px 12px 45px;
+        border: 1px solid var(--gray-light);
+        border-radius: var(--border-radius);
+        font-size: 0.9rem;
+      }
+
+      .search-box i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gray);
+      }
+
+      .filter-options {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .filter-select {
+        padding: 12px 15px;
+        border: 1px solid var(--gray-light);
+        border-radius: var(--border-radius);
+        background: var(--white);
+        font-size: 0.9rem;
+      }
+
+      .match-breakdown {
+        background: var(--light);
+        padding: 15px;
+        border-radius: var(--border-radius);
+        margin-bottom: 15px;
+      }
+
+      .match-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+      }
+
+      .match-bar {
+        height: 4px;
+        background: var(--gray-light);
+        border-radius: 2px;
+        margin-top: 5px;
+        overflow: hidden;
+      }
+
+      .match-fill {
+        height: 100%;
+        background: var(--primary);
+        border-radius: 2px;
+        transition: width 0.5s ease;
+      }
+
+      /* NEW SECTIONS STYLES */
+
+      /* Career Progress Section */
+      .career-progress {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 25px;
+        box-shadow: var(--box-shadow);
+        margin-bottom: 30px;
+      }
+
+      .career-progress h2 {
+        margin-bottom: 20px;
+        font-size: 1.4rem;
+        font-weight: 600;
+      }
+
+      .progress-track {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        position: relative;
+      }
+
+      .progress-track::before {
+        content: "";
+        position: absolute;
+        top: 15px;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--gray-light);
+        z-index: 1;
+      }
+
+      .progress-fill {
+        position: absolute;
+        top: 15px;
+        left: 0;
+        height: 4px;
+        background: var(--primary);
+        z-index: 2;
+        transition: width 1s ease;
+      }
+
+      .progress-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 3;
+      }
+
+      .step-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--gray-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
+        color: var(--gray);
+        font-size: 0.8rem;
+      }
+
+      .step-icon.completed {
+        background: var(--primary);
+        color: white;
+      }
+
+      .step-icon.current {
+        background: var(--warning);
+        color: white;
+      }
+
+      .step-label {
+        font-size: 0.8rem;
+        text-align: center;
+        color: var(--gray);
+      }
+
+      .step-label.active {
+        color: var(--primary);
+        font-weight: 500;
+      }
+
+      .progress-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+      }
+
+      .progress-item {
+        background: var(--light);
+        padding: 15px;
+        border-radius: var(--border-radius);
+      }
+
+      .progress-item h4 {
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+        color: var(--dark);
+      }
+
+      .progress-item p {
+        font-size: 0.8rem;
+        color: var(--gray);
+        margin-bottom: 10px;
+      }
+
+      .progress-bar {
+        height: 6px;
+        background: var(--gray-light);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .progress-value {
+        height: 100%;
+        background: var(--primary);
+        border-radius: 3px;
+        transition: width 0.5s ease;
+      }
+
+      /* Events Section */
+      .events-section {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 25px;
+        box-shadow: var(--box-shadow);
+        margin-bottom: 30px;
+      }
+
+      .events-section h2 {
+        margin-bottom: 20px;
+        font-size: 1.4rem;
+        font-weight: 600;
+      }
+
+      .events-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+
+      .event-card {
+        border: 1px solid var(--gray-light);
+        border-radius: var(--border-radius);
+        padding: 20px;
+        transition: var(--transition);
+      }
+
+      .event-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        border-color: var(--primary);
+      }
+
+      .event-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 15px;
+      }
+
+      .event-date {
+        background: var(--primary);
+        color: white;
+        padding: 8px 12px;
+        border-radius: var(--border-radius);
+        text-align: center;
+        min-width: 60px;
+      }
+
+      .event-date .day {
+        font-size: 1.2rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      .event-date .month {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+      }
+
+      .event-title {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--dark);
+      }
+
+      .event-description {
+        font-size: 0.85rem;
+        color: var(--gray);
+        margin-bottom: 15px;
+      }
+
+      .event-meta {
+        display: flex;
+        gap: 15px;
+        font-size: 0.8rem;
+        color: var(--gray);
+      }
+
+      .event-meta span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .event-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .event-actions .btn {
+        flex: 1;
+        padding: 8px 12px;
+        font-size: 0.8rem;
+      }
+
+      /* Resources Section */
+      .resources-section {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 25px;
+        box-shadow: var(--box-shadow);
+        margin-bottom: 30px;
+      }
+
+      .resources-section h2 {
+        margin-bottom: 20px;
+        font-size: 1.4rem;
+        font-weight: 600;
+      }
+
+      .resources-tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--gray-light);
+      }
+
+      .resource-tab {
+        padding: 10px 20px;
+        background: none;
+        border: none;
+        border-bottom: 2px solid transparent;
+        cursor: pointer;
+        transition: var(--transition);
+        font-size: 0.9rem;
+        color: var(--gray);
+      }
+
+      .resource-tab.active {
+        color: var(--primary);
+        border-bottom-color: var(--primary);
+      }
+
+      .resources-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+
+      .resource-card {
+        border: 1px solid var(--gray-light);
+        border-radius: var(--border-radius);
+        padding: 20px;
+        transition: var(--transition);
+      }
+
+      .resource-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        border-color: var(--primary);
+      }
+
+      .resource-icon {
+        width: 50px;
+        height: 50px;
+        background: rgba(67, 97, 238, 0.1);
+        color: var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+      }
+
+      .resource-title {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--dark);
+      }
+
+      .resource-description {
+        font-size: 0.85rem;
+        color: var(--gray);
+        margin-bottom: 15px;
+      }
+
+      .resource-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        color: var(--gray);
+      }
+
+      /* Success Stories Section */
+      .success-stories {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 25px;
+        box-shadow: var(--box-shadow);
+        margin-bottom: 30px;
+      }
+
+      .success-stories h2 {
+        margin-bottom: 20px;
+        font-size: 1.4rem;
+        font-weight: 600;
+      }
+
+      .stories-carousel {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--border-radius);
+      }
+
+      .stories-container {
+        display: flex;
+        transition: transform 0.5s ease;
+      }
+
+      .story-card {
+        min-width: 100%;
+        padding: 30px;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        color: white;
+        border-radius: var(--border-radius);
+      }
+
+      .story-quote {
+        font-size: 1.1rem;
+        font-style: italic;
+        margin-bottom: 20px;
+        line-height: 1.6;
+      }
+
+      .story-author {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .author-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: white;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 1.2rem;
+      }
+
+      .author-info h4 {
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      .author-info p {
+        font-size: 0.85rem;
+        opacity: 0.9;
+      }
+
+      .carousel-controls {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .carousel-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--gray-light);
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .carousel-dot.active {
+        background: var(--primary);
+      }
+
+      /* Mentorship Program Section */
+      .mentorship-program {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 25px;
+        box-shadow: var(--box-shadow);
+        margin-bottom: 30px;
+      }
+
+      .mentorship-program h2 {
+        margin-bottom: 20px;
+        font-size: 1.4rem;
+        font-weight: 600;
+      }
+
+      .program-status {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 25px;
+      }
+
+      .program-stat {
+        text-align: center;
+        padding: 20px;
+        background: var(--light);
+        border-radius: var(--border-radius);
+      }
+
+      .program-stat .value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 5px;
+      }
+
+      .program-stat .label {
+        font-size: 0.85rem;
+        color: var(--gray);
+      }
+
+      .program-goals {
+        margin-bottom: 25px;
+      }
+
+      .program-goals h3 {
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+        color: var(--dark);
+      }
+
+      .goal-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .goal-checkbox {
+        width: 20px;
+        height: 20px;
+        border: 2px solid var(--gray-light);
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .goal-checkbox.checked {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: white;
+      }
+
+      .goal-text {
+        flex: 1;
+        font-size: 0.9rem;
+      }
+
+      .goal-text.completed {
+        text-decoration: line-through;
+        color: var(--gray);
+      }
+
+      .program-actions {
+        display: flex;
+        gap: 15px;
+      }
+
+      /* Mobile Menu Toggle */
+      .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: var(--primary);
+        cursor: pointer;
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 992px) {
+        .sidebar {
+          transform: translateX(-100%);
+        }
+
+        .sidebar.active {
+          transform: translateX(0);
+        }
+
+        .main-content {
+          margin-left: 0;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+
+        .dashboard-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .dashboard-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 15px;
+        }
+
+        .header-actions {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .alumni-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .alumni-actions {
+          flex-direction: column;
+        }
+
+        .video-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .chat-modal {
+          width: 300px;
+          height: 400px;
+        }
+
+        .search-filter-container {
+          flex-direction: column;
+        }
+
+        .search-box {
+          min-width: 100%;
+        }
+
+        /* New sections responsive */
+        .progress-track {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 20px;
+        }
+
+        .progress-track::before {
+          display: none;
+        }
+
+        .progress-fill {
+          display: none;
+        }
+
+        .progress-step {
+          flex-direction: row;
+          gap: 10px;
+        }
+
+        .events-grid,
+        .resources-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .program-status {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 576px) {
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .main-content {
+          padding: 20px 15px;
+        }
+
+        .chat-modal {
+          width: 100%;
+          height: 70%;
+          bottom: 0;
+          right: 0;
+          border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+
+        .program-status {
+          grid-template-columns: 1fr;
+        }
+
+        .program-actions {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="logo">
+            <i class="fas fa-route"></i>
+            <span>Pathfinder AI</span>
+          </div>
+          <div class="user-menu">
+            <span>Welcome, Alex</span>
+            <div class="user-avatar">A</div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <div class="dashboard">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <ul class="sidebar-menu">
+          <li>
+            <a href="/dashboard" class="active"
+              ><i class="fas fa-home"></i> Dashboard</a
+            >
+          </li>
+          <li>
+            <a href="/career-path"><i class="fas fa-map"></i> Career Path</a>
+          </li>
+          <li>
+            <a href="/career-guidance">
+                <i class="fas fa-robot"></i> AI Career Guide
+            </a>
+        </li>
+          <li>
+            <a href="/skill-builder"
+              ><i class="fas fa-graduation-cap"></i> Skill Builder</a
+            >
+          </li>
+          <li>
+            <a href="/projects"
+              ><i class="fas fa-project-diagram"></i> Projects</a
+            >
+          </li>
+          <li>
+            <a href="/mock-interview"
+              ><i class="fas fa-comments"></i> Mock Interview</a
+            >
+          </li>
+          <li>
+            <a href="/talent-scout"
+              ><i class="fas fa-bullhorn"></i> Talent Scout</a
+            >
+          </li>
+          <li>
+            <a href="/community"><i class="fas fa-users"></i> Community</a>
+          </li>
+          <li>
+            <a href="/jobs"><i class="fas fa-briefcase"></i> Job Board</a>
+          </li>
+          <li>
+            <a href="/alumni"
+              ><i class="fas fa-graduation-cap"></i> Alumni Network</a
+            >
+          </li>
+          <li>
+            <a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="dashboard-header">
+          <h1>Alumni Network Dashboard</h1>
+          <div class="header-actions">
+            <button class="btn btn-primary" id="findAlumniBtn">
+              <i class="fas fa-search"></i> Find Alumni
+            </button>
+            <button class="btn btn-outline" id="filterToggle">
+              <i class="fas fa-filter"></i> Filter
+            </button>
+          </div>
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div class="search-filter-container" id="searchFilterContainer">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              class="search-input"
+              placeholder="Search alumni by name, company, or skills..."
+              id="searchAlumni"
+            />
+          </div>
+          <div class="filter-options">
+            <select class="filter-select" id="industryFilter">
+              <option value="">All Industries</option>
+              <option value="Technology">Technology</option>
+              <option value="Finance">Finance</option>
+              <option value="Healthcare">Healthcare</option>
+              <option value="E-commerce">E-commerce</option>
+            </select>
+            <select class="filter-select" id="experienceFilter">
+              <option value="">Any Experience</option>
+              <option value="Junior">Junior (0-2 years)</option>
+              <option value="Mid">Mid (2-5 years)</option>
+              <option value="Senior">Senior (5+ years)</option>
+            </select>
+            <select class="filter-select" id="availabilityFilter">
+              <option value="">Any Availability</option>
+              <option value="Online">Online Now</option>
+              <option value="Mentorship">Available for Mentorship</option>
+              <option value="Video">Can Do Video Calls</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Career Progress</h3>
+            <div class="value">65%</div>
+            <p>On track to complete in 3 months</p>
+          </div>
+          <div class="stat-card">
+            <h3>Active Alumni</h3>
+            <div class="value">2,847</div>
+            <p>Available for connections</p>
+          </div>
+          <div class="stat-card">
+            <h3>Response Rate</h3>
+            <div class="value">94%</div>
+            <p>Alumni engagement</p>
+          </div>
+          <div class="stat-card">
+            <h3>Mentorship Sessions</h3>
+            <div class="value">327</div>
+            <p>This month</p>
+          </div>
+        </div>
+
+        <!-- NEW: Career Progress Section -->
+        <div class="career-progress">
+          <h2>Your Career Progress</h2>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 65%"></div>
+            <div class="progress-step">
+              <div class="step-icon completed">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="step-label">Profile Setup</div>
+            </div>
+            <div class="progress-step">
+              <div class="step-icon completed">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="step-label">Skills Assessment</div>
+            </div>
+            <div class="progress-step">
+              <div class="step-icon current">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="step-label active">Networking</div>
+            </div>
+            <div class="progress-step">
+              <div class="step-icon">
+                <i class="fas fa-briefcase"></i>
+              </div>
+              <div class="step-label">Job Search</div>
+            </div>
+            <div class="progress-step">
+              <div class="step-icon">
+                <i class="fas fa-flag"></i>
+              </div>
+              <div class="step-label">Career Launch</div>
+            </div>
+          </div>
+          <div class="progress-details">
+            <div class="progress-item">
+              <h4>Profile Completion</h4>
+              <p>Your profile is 85% complete</p>
+              <div class="progress-bar">
+                <div class="progress-value" style="width: 85%"></div>
+              </div>
+            </div>
+            <div class="progress-item">
+              <h4>Skills Development</h4>
+              <p>6 of 10 target skills acquired</p>
+              <div class="progress-bar">
+                <div class="progress-value" style="width: 60%"></div>
+              </div>
+            </div>
+            <div class="progress-item">
+              <h4>Network Growth</h4>
+              <p>24 of 50 target connections</p>
+              <div class="progress-bar">
+                <div class="progress-value" style="width: 48%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+          <!-- Skills Graph Section -->
+          <div class="skills-section">
+            <h2>Your Skills Assessment</h2>
+            <div class="chart-container">
+              <canvas id="skillsChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Activity Feed -->
+          <div class="activity-feed">
+            <h2>Recent Activity</h2>
+            <ul class="activity-list">
+              <li class="activity-item">
+                <div class="activity-icon">
+                  <i class="fas fa-user-plus"></i>
+                </div>
+                <div class="activity-content">
+                  <h4>Connected with Sarah Developer</h4>
+                  <p>
+                    You've connected with a Senior Frontend Engineer at Google
+                  </p>
+                  <div class="activity-time">2 hours ago</div>
+                </div>
+              </li>
+              <li class="activity-item">
+                <div class="activity-icon">
+                  <i class="fas fa-comments"></i>
+                </div>
+                <div class="activity-content">
+                  <h4>New Message from Mike JavaScript</h4>
+                  <p>"Let's discuss full-stack development opportunities"</p>
+                  <div class="activity-time">1 day ago</div>
+                </div>
+              </li>
+              <li class="activity-item">
+                <div class="activity-icon">
+                  <i class="fas fa-video"></i>
+                </div>
+                <div class="activity-content">
+                  <h4>Video Call Scheduled</h4>
+                  <p>You have a call with Alex Python tomorrow at 3 PM</p>
+                  <div class="activity-time">2 days ago</div>
+                </div>
+              </li>
+              <li class="activity-item">
+                <div class="activity-icon">
+                  <i class="fas fa-trophy"></i>
+                </div>
+                <div class="activity-content">
+                  <h4>Skill Badge Earned</h4>
+                  <p>You've earned the React Intermediate badge</p>
+                  <div class="activity-time">3 days ago</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- NEW: Events Section -->
+        <div class="events-section">
+          <h2>Upcoming Events & Webinars</h2>
+          <div class="events-grid">
+            <div class="event-card">
+              <div class="event-header">
+                <div class="event-date">
+                  <div class="day">15</div>
+                  <div class="month">Oct</div>
+                </div>
+                <div class="event-rsvp">
+                  <span
+                    class="badge"
+                    style="
+                      background: var(--success);
+                      color: white;
+                      padding: 4px 8px;
+                      border-radius: 12px;
+                      font-size: 0.7rem;
+                    "
+                    >Registered</span
+                  >
+                </div>
+              </div>
+              <div class="event-title">Tech Career Fair 2023</div>
+              <div class="event-description">
+                Connect with top tech companies and explore career opportunities
+                in software development, data science, and more.
+              </div>
+              <div class="event-meta">
+                <span><i class="fas fa-clock"></i> 10:00 AM - 4:00 PM</span>
+                <span><i class="fas fa-map-marker-alt"></i> Virtual Event</span>
+              </div>
+              <div class="event-actions">
+                <button class="btn btn-primary">
+                  <i class="fas fa-calendar-plus"></i> Add to Calendar
+                </button>
+                <button class="btn btn-outline">
+                  <i class="fas fa-info-circle"></i> Details
+                </button>
+              </div>
+            </div>
+            <div class="event-card">
+              <div class="event-header">
+                <div class="event-date">
+                  <div class="day">22</div>
+                  <div class="month">Oct</div>
+                </div>
+                <div class="event-rsvp">
+                  <span
+                    class="badge"
+                    style="
+                      background: var(--warning);
+                      color: white;
+                      padding: 4px 8px;
+                      border-radius: 12px;
+                      font-size: 0.7rem;
+                    "
+                    >Limited Spots</span
+                  >
+                </div>
+              </div>
+              <div class="event-title">AI & Machine Learning Workshop</div>
+              <div class="event-description">
+                Hands-on workshop on building and deploying machine learning
+                models with industry experts from Google AI.
+              </div>
+              <div class="event-meta">
+                <span><i class="fas fa-clock"></i> 2:00 PM - 5:00 PM</span>
+                <span><i class="fas fa-map-marker-alt"></i> Campus Center</span>
+              </div>
+              <div class="event-actions">
+                <button class="btn btn-primary">
+                  <i class="fas fa-ticket-alt"></i> Register
+                </button>
+                <button class="btn btn-outline">
+                  <i class="fas fa-info-circle"></i> Details
+                </button>
+              </div>
+            </div>
+            <div class="event-card">
+              <div class="event-header">
+                <div class="event-date">
+                  <div class="day">05</div>
+                  <div class="month">Nov</div>
+                </div>
+                <div class="event-rsvp">
+                  <span
+                    class="badge"
+                    style="
+                      background: var(--primary);
+                      color: white;
+                      padding: 4px 8px;
+                      border-radius: 12px;
+                      font-size: 0.7rem;
+                    "
+                    >Free</span
+                  >
+                </div>
+              </div>
+              <div class="event-title">Alumni Networking Mixer</div>
+              <div class="event-description">
+                Connect with successful alumni from various industries. Perfect
+                for expanding your professional network.
+              </div>
+              <div class="event-meta">
+                <span><i class="fas fa-clock"></i> 6:00 PM - 8:00 PM</span>
+                <span><i class="fas fa-map-marker-alt"></i> Alumni Hall</span>
+              </div>
+              <div class="event-actions">
+                <button class="btn btn-primary">
+                  <i class="fas fa-calendar-plus"></i> Remind Me
+                </button>
+                <button class="btn btn-outline">
+                  <i class="fas fa-info-circle"></i> Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mentor Card -->
+        <div class="mentor-card">
+          <h2>Your AI Mentor</h2>
+          <div class="mentor-avatar">AI</div>
+          <div class="mentor-name">Alex Mentor</div>
+          <div class="mentor-role">Senior Full-Stack Developer</div>
+          <div class="mentor-stats">
+            <div class="mentor-stat">
+              <div class="value">4.9</div>
+              <div class="label">Rating</div>
+            </div>
+            <div class="mentor-stat">
+              <div class="value">127</div>
+              <div class="label">Students</div>
+            </div>
+            <div class="mentor-stat">
+              <div class="value">98%</div>
+              <div class="label">Success</div>
+            </div>
+          </div>
+          <button class="btn btn-primary">
+            <i class="fas fa-comment"></i> Message Mentor
+          </button>
+        </div>
+
+        <!-- NEW: Resources Section -->
+        <div class="resources-section">
+          <h2>Learning Resources</h2>
+          <div class="resources-tabs">
+            <button class="resource-tab active" data-tab="courses">
+              Courses
+            </button>
+            <button class="resource-tab" data-tab="articles">Articles</button>
+            <button class="resource-tab" data-tab="tools">Tools</button>
+            <button class="resource-tab" data-tab="books">Books</button>
+          </div>
+          <div class="resources-grid" id="coursesTab">
+            <div class="resource-card">
+              <div class="resource-icon">
+                <i class="fas fa-laptop-code"></i>
+              </div>
+              <div class="resource-title">Advanced React Patterns</div>
+              <div class="resource-description">
+                Master complex React patterns and best practices used in
+                production applications.
+              </div>
+              <div class="resource-meta">
+                <span><i class="fas fa-clock"></i> 8 hours</span>
+                <span><i class="fas fa-star"></i> 4.8</span>
+              </div>
+            </div>
+            <div class="resource-card">
+              <div class="resource-icon">
+                <i class="fas fa-database"></i>
+              </div>
+              <div class="resource-title">Database Design Fundamentals</div>
+              <div class="resource-description">
+                Learn how to design efficient, scalable database schemas for
+                modern applications.
+              </div>
+              <div class="resource-meta">
+                <span><i class="fas fa-clock"></i> 6 hours</span>
+                <span><i class="fas fa-star"></i> 4.6</span>
+              </div>
+            </div>
+            <div class="resource-card">
+              <div class="resource-icon">
+                <i class="fas fa-cloud"></i>
+              </div>
+              <div class="resource-title">AWS Certification Prep</div>
+              <div class="resource-description">
+                Comprehensive guide to preparing for AWS Solutions Architect
+                certification.
+              </div>
+              <div class="resource-meta">
+                <span><i class="fas fa-clock"></i> 12 hours</span>
+                <span><i class="fas fa-star"></i> 4.9</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW: Success Stories Section -->
+        <div class="success-stories">
+          <h2>Alumni Success Stories</h2>
+          <div class="stories-carousel">
+            <div class="stories-container" id="storiesContainer">
+              <div class="story-card">
+                <div class="story-quote">
+                  "Pathfinder AI connected me with mentors who helped me
+                  transition from mechanical engineering to software
+                  development. Within 6 months, I landed a job at Google as a
+                  Frontend Engineer."
+                </div>
+                <div class="story-author">
+                  <div class="author-avatar">JD</div>
+                  <div class="author-info">
+                    <h4>Jessica Davis</h4>
+                    <p>Frontend Engineer at Google</p>
+                  </div>
+                </div>
+              </div>
+              <div class="story-card">
+                <div class="story-quote">
+                  "The alumni network provided invaluable guidance during my job
+                  search. Through mock interviews and resume reviews, I secured
+                  offers from three FAANG companies."
+                </div>
+                <div class="story-author">
+                  <div class="author-avatar">MR</div>
+                  <div class="author-info">
+                    <h4>Michael Rodriguez</h4>
+                    <p>Software Engineer at Meta</p>
+                  </div>
+                </div>
+              </div>
+              <div class="story-card">
+                <div class="story-quote">
+                  "As a career changer, I was nervous about breaking into tech.
+                  The structured learning path and mentor support gave me the
+                  confidence and skills to succeed."
+                </div>
+                <div class="story-author">
+                  <div class="author-avatar">SP</div>
+                  <div class="author-info">
+                    <h4>Sarah Patel</h4>
+                    <p>Data Scientist at Microsoft</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-controls">
+              <div class="carousel-dot active" data-slide="0"></div>
+              <div class="carousel-dot" data-slide="1"></div>
+              <div class="carousel-dot" data-slide="2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW: Mentorship Program Section -->
+        <div class="mentorship-program">
+          <h2>Mentorship Program Status</h2>
+          <div class="program-status">
+            <div class="program-stat">
+              <div class="value">12</div>
+              <div class="label">Active Mentors</div>
+            </div>
+            <div class="program-stat">
+              <div class="value">47</div>
+              <div class="label">Mentorship Sessions</div>
+            </div>
+            <div class="program-stat">
+              <div class="value">92%</div>
+              <div class="label">Satisfaction Rate</div>
+            </div>
+            <div class="program-stat">
+              <div class="value">15</div>
+              <div class="label">Career Transitions</div>
+            </div>
+          </div>
+          <div class="program-goals">
+            <h3>Your Mentorship Goals</h3>
+            <div class="goal-item">
+              <div class="goal-checkbox checked">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="goal-text completed">Complete skills assessment</div>
+            </div>
+            <div class="goal-item">
+              <div class="goal-checkbox checked">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="goal-text completed">
+                Identify 3 potential mentors
+              </div>
+            </div>
+            <div class="goal-item">
+              <div class="goal-checkbox checked">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="goal-text completed">
+                Schedule first mentorship session
+              </div>
+            </div>
+            <div class="goal-item">
+              <div class="goal-checkbox">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="goal-text">Complete 5 mentorship sessions</div>
+            </div>
+            <div class="goal-item">
+              <div class="goal-checkbox">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="goal-text">Update resume with mentor feedback</div>
+            </div>
+            <div class="goal-item">
+              <div class="goal-checkbox">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="goal-text">Apply to 10 target companies</div>
+            </div>
+          </div>
+          <div class="program-actions">
+            <button class="btn btn-primary">
+              <i class="fas fa-search"></i> Find a Mentor
+            </button>
+            <button class="btn btn-outline">
+              <i class="fas fa-calendar"></i> Schedule Session
+            </button>
+            <button class="btn btn-outline">
+              <i class="fas fa-chart-line"></i> View Progress
+            </button>
+          </div>
+        </div>
+
+        <!-- Alumni Network Section -->
+        <div class="alumni-section">
+          <h2>
+            Recommended Alumni
+            <span
+              style="font-size: 1rem; font-weight: normal; color: var(--gray)"
+              >Based on your skills and interests</span
+            >
+          </h2>
+          <div class="alumni-grid" id="alumniGrid">
+            <!-- Alumni 1 -->
+            <div class="alumni-card high-match">
+              <div class="match-score">92% Match</div>
+              <div class="alumni-header">
+                <div class="alumni-avatar">SD</div>
+                <div class="alumni-info">
+                  <div class="alumni-name">Sarah Developer</div>
+                  <div class="alumni-role">Senior Frontend Engineer</div>
+                  <div class="alumni-company">Google • Mountain View, CA</div>
+                  <div class="availability">
+                    <div class="online-dot"></div>
+                    <span>Available for mentorship</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="match-breakdown">
+                <div class="match-item">
+                  <span>Technical Skills</span>
+                  <span>95%</span>
+                </div>
+                <div class="match-bar">
+                  <div class="match-fill" style="width: 95%"></div>
+                </div>
+                <div class="match-item">
+                  <span>Career Path</span>
+                  <span>88%</span>
+                </div>
+                <div class="match-bar">
+                  <div class="match-fill" style="width: 88%"></div>
+                </div>
+                <div class="match-item">
+                  <span>Industry Experience</span>
+                  <span>92%</span>
+                </div>
+                <div class="match-bar">
+                  <div class="match-fill" style="width: 92%"></div>
+                </div>
+              </div>
+
+              <div class="alumni-skills">
+                <h4>Matching Skills</h4>
+                <div class="skills-list">
+                  <span class="skill-tag">React</span>
+                  <span class="skill-tag">TypeScript</span>
+                  <span class="skill-tag">Node.js</span>
+                  <span class="skill-tag">UI/UX</span>
+                </div>
+              </div>
+              <div class="alumni-actions">
+                <button
+                  class="btn btn-connect"
+                  onclick="connectAlumni('sarah-dev')"
+                >
+                  <i class="fas fa-user-plus"></i> Connect
+                </button>
+                <button
+                  class="btn btn-video"
+                  onclick="startVideoCall('sarah-dev')"
+                >
+                  <i class="fas fa-video"></i> Call
+                </button>
+                <button class="btn btn-outline" onclick="openChat('sarah-dev')">
+                  <i class="fas fa-comment"></i> Message
+                </button>
+              </div>
+            </div>
+
+            <!-- Alumni 2 -->
+            <div class="alumni-card">
+              <div class="match-score">87% Match</div>
+              <div class="alumni-header">
+                <div class="alumni-avatar">MJ</div>
+                <div class="alumni-info">
+                  <div class="alumni-name">Mike JavaScript</div>
+                  <div class="alumni-role">Full Stack Developer</div>
+                  <div class="alumni-company">Meta • Remote</div>
+                  <div class="availability">
+                    <div class="online-dot"></div>
+                    <span>Online now</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="match-breakdown">
+                <div class="match-item">
+                  <span>Technical Skills</span>
+                  <span>85%</span>
+                </div>
+                <div class="match-bar">
+                  <div class="match-fill" style="width: 85%"></div>
+                </div>
+                <div class="match-item">
+                  <span>Career Path</span>
+                  <span>90%</span>
+                </div>
+                <div class="match-bar">
+                  <div class="match-fill" style="width: 90%"></div>
+                </div>
+                <div class="match-item">
+                  <span>Industry Experience</span>
+                  <span>86%</span>
+                </div>
+                <div class="match-bar">
+                  <div class="match-fill" style="width: 86%"></div>
+                </div>
+              </div>
+
+              <div class="alumni-skills">
+                <h4>Matching Skills</h4>
+                <div class="skills-list">
+                  <span class="skill-tag">JavaScript</span>
+                  <span class="skill-tag">React</span>
+                  <span class="skill-tag">Node.js</span>
+                  <span class="skill-tag">MongoDB</span>
+                </div>
+              </div>
+              <div class="alumni-actions">
+                <button
+                  class="btn btn-connect"
+                  onclick="connectAlumni('mike-js')"
+                >
+                  <i class="fas fa-user-plus"></i> Connect
+                </button>
+                <button
+                  class="btn btn-video"
+                  onclick="startVideoCall('mike-js')"
+                >
+                  <i class="fas fa-video"></i> Call
+                </button>
+                <button class="btn btn-outline" onclick="openChat('mike-js')">
+                  <i class="fas fa-comment"></i> Message
+                </button>
+              </div>
+            </div>
+
+            <!-- Alumni 3 -->
+            <div class="alumni-card">
+              <div class="match-score">78% Match</div>
+              <div class="alumni-header">
+                <div class="alumni-avatar">AP</div>
+                <div class="alumni-info">
+                  <div class="alumni-name">Alex Python</div>
+                  <div class="alumni-role">Data Science Lead</div>
+                  <div class="alumni-company">Microsoft • Seattle, WA</div>
+                  <div class="availability">
+                    <span>Available in 2 hours</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="match-breakdown">
+                <div class="match-item">
+                  <span>Technical Skills</span>
+                  <span>82%</span>
+                </div>
+                <div class="match-bar">
+                  <div class="match-fill" style="width: 82%"></div>
+                </div>
+                <div class="match-item">
+                  <span>Career Path</span>
+                  <span>75%</span>
+                </div>
+                <div class="match-bar">
+                  <div class="match-fill" style="width: 75%"></div>
+                </div>
+                <div class="match-item">
+                  <span>Industry Experience</span>
+                  <span>80%</span>
+                </div>
+                <div class="match-bar">
+                  <div class="match-fill" style="width: 80%"></div>
+                </div>
+              </div>
+
+              <div class="alumni-skills">
+                <h4>Matching Skills</h4>
+                <div class="skills-list">
+                  <span class="skill-tag">Python</span>
+                  <span class="skill-tag">Machine Learning</span>
+                  <span class="skill-tag">SQL</span>
+                  <span class="skill-tag">Data Analysis</span>
+                </div>
+              </div>
+              <div class="alumni-actions">
+                <button
+                  class="btn btn-connect"
+                  onclick="connectAlumni('alex-python')"
+                >
+                  <i class="fas fa-user-plus"></i> Connect
+                </button>
+                <button
+                  class="btn btn-video"
+                  onclick="startVideoCall('alex-python')"
+                >
+                  <i class="fas fa-video"></i> Call
+                </button>
+                <button
+                  class="btn btn-outline"
+                  onclick="openChat('alex-python')"
+                >
+                  <i class="fas fa-comment"></i> Message
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Chat Modal -->
+    <div class="chat-modal" id="chatModal">
+      <div class="chat-header">
+        <div class="chat-header-info">
+          <div class="chat-avatar" id="chatAvatar">SD</div>
+          <div>
+            <div id="chatName">Sarah Developer</div>
+            <div style="font-size: 0.8rem; opacity: 0.8" id="chatStatus">
+              Online - Active now
+            </div>
+          </div>
+        </div>
+        <div class="chat-controls">
+          <button onclick="startVideoCallFromChat()">
+            <i class="fas fa-video"></i>
+          </button>
+          <button onclick="closeChat()"><i class="fas fa-times"></i></button>
+        </div>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="message received">
+          <div class="message-text">
+            Hi! Thanks for reaching out. I see we share interests in React and
+            TypeScript development.
+          </div>
+          <div class="message-time">10:30 AM</div>
+        </div>
+
+        <div class="message sent">
+          <div class="message-text">
+            Yes! I've been following your work and would love to learn about
+            your experience at Google.
+          </div>
+          <div class="message-time">10:32 AM</div>
+        </div>
+
+        <div class="message received">
+          <div class="message-text">
+            Absolutely! I'd be happy to share insights about frontend
+            development at scale. What specific areas are you most interested
+            in?
+          </div>
+          <div class="message-time">10:33 AM</div>
+        </div>
+
+        <div
+          class="typing-indicator"
+          id="typingIndicator"
+          style="display: none"
+        >
+          <span id="typingName">Sarah</span> is typing...
+        </div>
+      </div>
+      <div class="chat-input">
+        <input
+          type="text"
+          placeholder="Type a message..."
+          id="messageInput"
+          onkeypress="handleKeyPress(event)"
+        />
+        <button onclick="sendMessage()">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Video Call Modal -->
+    <div class="video-call-modal" id="videoCallModal">
+      <div class="call-header">
+        <div class="call-info">
+          <h1 id="callParticipantName">Video Call with Alumni</h1>
+          <div class="call-status" id="callStatus">Connecting...</div>
+        </div>
+        <div class="call-duration" id="callDuration">00:00</div>
+      </div>
+
+      <div class="video-grid">
+        <div class="main-video">
+          <video class="video-element" id="remoteVideo" autoplay muted></video>
+          <video
+            class="video-element"
+            id="localVideo"
+            autoplay
+            muted
+            style="
+              position: absolute;
+              top: 20px;
+              right: 20px;
+              width: 200px;
+              height: 150px;
+              border: 2px solid white;
+              border-radius: 10px;
+            "
+          ></video>
+          <div class="video-overlay">
+            <div class="participant-name" id="participantName">
+              Sarah Developer
+            </div>
+            <div class="call-duration">Senior Frontend Engineer at Google</div>
+          </div>
+          <div class="screen-share">
+            <button class="control-btn" id="screenShareBtn">
+              <i class="fas fa-desktop"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar">
+          <div class="participants-list">
+            <h3 style="color: white; margin-bottom: 15px">Participants (2)</h3>
+            <div class="participant-item">
+              <div class="participant-avatar">A</div>
+              <div class="participant-info">
+                <div class="participant-name">You</div>
+                <div class="participant-role">Alex</div>
+              </div>
+              <div class="online-dot" style="background: var(--success)"></div>
+            </div>
+            <div class="participant-item">
+              <div class="participant-avatar" id="callAvatar">SD</div>
+              <div class="participant-info">
+                <div class="participant-name" id="callSidebarName">
+                  Sarah Developer
+                </div>
+                <div class="participant-role">Senior Frontend Engineer</div>
+              </div>
+              <div class="online-dot" style="background: var(--success)"></div>
+            </div>
+          </div>
+
+          <div class="chat-panel">
+            <h3 style="color: white; margin-bottom: 15px">Chat</h3>
+            <div class="chat-messages" id="callChatMessages">
+              <div class="chat-message">
+                <strong>Sarah Developer:</strong> Hi! Thanks for connecting. I
+                see we both work with React and TypeScript.
+              </div>
+              <div class="chat-message">
+                <strong>You:</strong> Yes! I'd love to learn about your
+                experience at Google.
+              </div>
+            </div>
+            <div class="chat-input">
+              <input
+                type="text"
+                placeholder="Type a message..."
+                id="callChatInput"
+              />
+              <button onclick="sendCallMessage()">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="call-controls">
+        <button class="control-btn" id="muteBtn">
+          <i class="fas fa-microphone"></i>
+        </button>
+        <button class="control-btn" id="videoBtn">
+          <i class="fas fa-video"></i>
+        </button>
+        <button class="control-btn" id="screenShareBtn">
+          <i class="fas fa-desktop"></i>
+        </button>
+        <button class="control-btn end-call" onclick="endCall()">
+          <i class="fas fa-phone-slash"></i>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // Mobile menu toggle
+      document
+        .getElementById("menuToggle")
+        .addEventListener("click", function () {
+          document.getElementById("sidebar").classList.toggle("active");
+        });
+
+      // Filter toggle functionality
+      document
+        .getElementById("filterToggle")
+        .addEventListener("click", function () {
+          const container = document.getElementById("searchFilterContainer");
+          container.style.display =
+            container.style.display === "none" ? "flex" : "none";
+        });
+
+      // Initialize Skills Chart
+      document.addEventListener("DOMContentLoaded", function () {
+        const ctx = document.getElementById("skillsChart").getContext("2d");
+        const skillsChart = new Chart(ctx, {
+          type: "radar",
+          data: {
+            labels: [
+              "JavaScript",
+              "React",
+              "Node.js",
+              "Python",
+              "Database",
+              "UI/UX",
+              "Communication",
+              "Problem Solving",
+            ],
+            datasets: [
+              {
+                label: "Current Skills",
+                data: [75, 65, 60, 50, 70, 55, 80, 85],
+                backgroundColor: "rgba(67, 97, 238, 0.2)",
+                borderColor: "#4361ee",
+                pointBackgroundColor: "#4361ee",
+                pointBorderColor: "#fff",
+                pointHoverBackgroundColor: "#fff",
+                pointHoverBorderColor: "#4361ee",
+              },
+              {
+                label: "Target Skills",
+                data: [90, 85, 80, 70, 85, 75, 90, 90],
+                backgroundColor: "rgba(76, 201, 240, 0.2)",
+                borderColor: "#4cc9f0",
+                pointBackgroundColor: "#4cc9f0",
+                pointBorderColor: "#fff",
+                pointHoverBackgroundColor: "#fff",
+                pointHoverBorderColor: "#4cc9f0",
+              },
+            ],
+          },
+          options: {
+            scales: {
+              r: {
+                angleLines: {
+                  display: true,
+                },
+                suggestedMin: 0,
+                suggestedMax: 100,
+              },
+            },
+            plugins: {
+              legend: {
+                position: "bottom",
+              },
+            },
+          },
+        });
+
+        // Initialize match bar animations
+        const matchFills = document.querySelectorAll(".match-fill");
+        matchFills.forEach((fill) => {
+          const width = fill.style.width;
+          fill.style.width = "0%";
+          setTimeout(() => {
+            fill.style.width = width;
+          }, 100);
+        });
+
+        // Initialize progress bar animations
+        const progressValues = document.querySelectorAll(".progress-value");
+        progressValues.forEach((value) => {
+          const width = value.style.width;
+          value.style.width = "0%";
+          setTimeout(() => {
+            value.style.width = width;
+          }, 300);
+        });
+
+        // Initialize carousel
+        initCarousel();
+
+        // Initialize resource tabs
+        initResourceTabs();
+
+        // Initialize goal checkboxes
+        initGoalCheckboxes();
+      });
+
+      // NEW: Carousel functionality
+      function initCarousel() {
+        const dots = document.querySelectorAll(".carousel-dot");
+        const container = document.getElementById("storiesContainer");
+        let currentSlide = 0;
+
+        dots.forEach((dot, index) => {
+          dot.addEventListener("click", () => {
+            currentSlide = index;
+            updateCarousel();
+          });
+        });
+
+        function updateCarousel() {
+          container.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+          dots.forEach((dot, index) => {
+            dot.classList.toggle("active", index === currentSlide);
+          });
+        }
+
+        // Auto-advance carousel
+        setInterval(() => {
+          currentSlide = (currentSlide + 1) % dots.length;
+          updateCarousel();
+        }, 5000);
+      }
+
+      // NEW: Resource tabs functionality
+      function initResourceTabs() {
+        const tabs = document.querySelectorAll(".resource-tab");
+
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            // Remove active class from all tabs
+            tabs.forEach((t) => t.classList.remove("active"));
+
+            // Add active class to clicked tab
+            tab.classList.add("active");
+
+            // In a real implementation, this would load different content
+            // For this demo, we'll just show a notification
+            const tabName = tab.getAttribute("data-tab");
+            showNotification(`Loading ${tabName} resources...`, "info");
+          });
+        });
+      }
+
+      // NEW: Goal checkboxes functionality
+      function initGoalCheckboxes() {
+        const checkboxes = document.querySelectorAll(".goal-checkbox");
+
+        checkboxes.forEach((checkbox) => {
+          checkbox.addEventListener("click", () => {
+            const isChecked = checkbox.classList.contains("checked");
+            const goalText = checkbox.nextElementSibling;
+
+            if (isChecked) {
+              checkbox.classList.remove("checked");
+              goalText.classList.remove("completed");
+            } else {
+              checkbox.classList.add("checked");
+              goalText.classList.add("completed");
+              showNotification("Goal marked as completed!", "success");
+            }
+          });
+        });
+      }
+
+      // Alumni connection functions
+      function connectAlumni(alumniId) {
+        alert(
+          `Connection request sent to alumni! They will be notified of your interest.`
+        );
+        // In real implementation, this would make an API call
+      }
+
+      let currentChatAlumni = null;
+      let currentVideoCallAlumni = null;
+      let callStartTime = null;
+      let callTimer = null;
+
+      function openChat(alumniId) {
+        const alumniData = getAlumniData(alumniId);
+        if (!alumniData) return;
+
+        currentChatAlumni = alumniId;
+        document.getElementById("chatAvatar").textContent = alumniData.avatar;
+        document.getElementById("chatName").textContent = alumniData.name;
+        document.getElementById("chatStatus").textContent = alumniData.status;
+        document.getElementById("typingName").textContent =
+          alumniData.name.split(" ")[0];
+
+        // Clear and populate chat messages
+        const chatMessages = document.getElementById("chatMessages");
+        chatMessages.innerHTML = "";
+
+        // Add initial messages
+        addChatMessage(alumniData.name, alumniData.initialMessage, "received");
+        addChatMessage(
+          "You",
+          "Yes! I've been following your work and would love to learn about your experience.",
+          "sent"
+        );
+        addChatMessage(
+          alumniData.name,
+          "Absolutely! I'd be happy to share insights. What specific areas are you most interested in?",
+          "received"
+        );
+
+        // Show chat modal
+        document.getElementById("chatModal").classList.add("active");
+
+        // Focus on input
+        setTimeout(() => {
+          document.getElementById("messageInput").focus();
+        }, 100);
+      }
+
+      function closeChat() {
+        document.getElementById("chatModal").classList.remove("active");
+        currentChatAlumni = null;
+      }
+
+      function sendMessage() {
+        const input = document.getElementById("messageInput");
+        const message = input.value.trim();
+
+        if (message && currentChatAlumni) {
+          addChatMessage("You", message, "sent");
+          input.value = "";
+
+          // Show typing indicator
+          showTypingIndicator();
+
+          // Simulate response after delay
+          setTimeout(() => {
+            hideTypingIndicator();
+            const alumniData = getAlumniData(currentChatAlumni);
+            if (alumniData) {
+              const response = generateResponse(message, alumniData);
+              addChatMessage(alumniData.name, response, "received");
+            }
+          }, 1500);
+        }
+      }
+
+      function addChatMessage(sender, text, type) {
+        const chatMessages = document.getElementById("chatMessages");
+        const messageDiv = document.createElement("div");
+        messageDiv.className = `message ${type}`;
+
+        const now = new Date();
+        const timeString = now.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+
+        messageDiv.innerHTML = `
+                <div class="message-text">${text}</div>
+                <div class="message-time">${timeString}</div>
+            `;
+
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function showTypingIndicator() {
+        document.getElementById("typingIndicator").style.display = "block";
+        const chatMessages = document.getElementById("chatMessages");
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function hideTypingIndicator() {
+        document.getElementById("typingIndicator").style.display = "none";
+      }
+
+      function handleKeyPress(event) {
+        if (event.key === "Enter") {
+          sendMessage();
+        }
+      }
+
+      function generateResponse(userMessage, alumniData) {
+        const responses = {
+          "sarah-dev": {
+            experience:
+              "At Google, we work on large-scale React applications serving millions of users. The key is component reusability and performance optimization.",
+            career:
+              "The transition from mid-level to senior requires not just technical skills but also leadership and architectural thinking.",
+            interview:
+              "Google's interview process focuses on problem-solving, system design, and cultural fit. Practice whiteboarding and be ready to discuss your projects in depth.",
+            default:
+              "That's interesting! Could you tell me more about your experience with that? I'd love to hear how you approached similar challenges.",
+          },
+          "mike-js": {
+            experience:
+              "At Meta, we're building the next generation of social experiences. The scale is massive, which presents unique engineering challenges.",
+            career:
+              "Full-stack development gives you a holistic view of product development. It's valuable to understand both frontend and backend concerns.",
+            interview:
+              "Meta looks for strong fundamentals in algorithms and system design, but also values product sense and collaboration skills.",
+            default:
+              "That's a great point! At Meta, we often encounter similar challenges. How would you approach that problem?",
+          },
+          "alex-python": {
+            experience:
+              "Microsoft's data science teams work on everything from product analytics to machine learning models that power our services.",
+            career:
+              "Data science is evolving rapidly. The most successful data scientists have strong fundamentals but also stay current with new techniques.",
+            interview:
+              "Microsoft interviews typically include coding, statistics, and case studies. Be prepared to explain your thought process clearly.",
+            default:
+              "That's fascinating! Data science applications are so diverse. What specific area are you most interested in?",
+          },
+        };
+
+        const alumniResponses =
+          responses[alumniData.id] || responses["sarah-dev"];
+        let response = alumniResponses.default;
+
+        if (userMessage.toLowerCase().includes("experience")) {
+          response = alumniResponses.experience;
+        } else if (userMessage.toLowerCase().includes("career")) {
+          response = alumniResponses.career;
+        } else if (userMessage.toLowerCase().includes("interview")) {
+          response = alumniResponses.interview;
+        }
+
+        return response;
+      }
+
+      function startVideoCall(alumniId) {
+        const alumniData = getAlumniData(alumniId);
+        if (!alumniData) return;
+
+        currentVideoCallAlumni = alumniId;
+        document.getElementById(
+          "callParticipantName"
+        ).textContent = `Video Call with ${alumniData.name}`;
+        document.getElementById("participantName").textContent =
+          alumniData.name;
+        document.getElementById("callSidebarName").textContent =
+          alumniData.name;
+        document.getElementById("callAvatar").textContent = alumniData.avatar;
+
+        // Show video call modal
+        document.getElementById("videoCallModal").classList.add("active");
+
+        // Simulate call connection
+        setTimeout(() => {
+          document.getElementById("callStatus").textContent = "Connected";
+          startCallTimer();
+        }, 2000);
+
+        // Simulate incoming message
+        setTimeout(() => {
+          addCallMessage(
+            alumniData.name,
+            "I noticed you're working on similar technologies. Would you like to discuss career opportunities?"
+          );
+        }, 5000);
+      }
+
+      function startVideoCallFromChat() {
+        if (currentChatAlumni) {
+          closeChat();
+          setTimeout(() => {
+            startVideoCall(currentChatAlumni);
+          }, 300);
+        }
+      }
+
+      function endCall() {
+        clearInterval(callTimer);
+        if (confirm("Are you sure you want to end the call?")) {
+          document.getElementById("videoCallModal").classList.remove("active");
+          currentVideoCallAlumni = null;
+          alert("Call ended. Thank you for connecting!");
+        }
+      }
+
+      function startCallTimer() {
+        callStartTime = Date.now();
+        callTimer = setInterval(() => {
+          const elapsed = Math.floor((Date.now() - callStartTime) / 1000);
+          const minutes = Math.floor(elapsed / 60);
+          const seconds = elapsed % 60;
+          document.getElementById("callDuration").textContent = `${minutes
+            .toString()
+            .padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+        }, 1000);
+      }
+
+      function sendCallMessage() {
+        const input = document.getElementById("callChatInput");
+        const message = input.value.trim();
+        if (message) {
+          addCallMessage("You", message);
+          input.value = "";
+
+          // Simulate response
+          setTimeout(() => {
+            const alumniData = getAlumniData(currentVideoCallAlumni);
+            if (alumniData) {
+              const responses = [
+                "That's a great question!",
+                "I'd be happy to share my experience with that.",
+                "Let me think about that for a moment...",
+                "In my experience, we typically approach that by...",
+              ];
+              const randomResponse =
+                responses[Math.floor(Math.random() * responses.length)];
+              addCallMessage(alumniData.name, randomResponse);
+            }
+          }, 1000);
+        }
+      }
+
+      function addCallMessage(sender, message) {
+        const chatMessages = document.getElementById("callChatMessages");
+        const messageDiv = document.createElement("div");
+        messageDiv.className = "chat-message";
+        messageDiv.innerHTML = `<strong>${sender}:</strong> ${message}`;
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      // Control buttons functionality
+      document.getElementById("muteBtn").addEventListener("click", function () {
+        this.classList.toggle("active");
+        this.innerHTML = this.classList.contains("active")
+          ? '<i class="fas fa-microphone-slash"></i>'
+          : '<i class="fas fa-microphone"></i>';
+      });
+
+      document
+        .getElementById("videoBtn")
+        .addEventListener("click", function () {
+          this.classList.toggle("active");
+          this.innerHTML = this.classList.contains("active")
+            ? '<i class="fas fa-video-slash"></i>'
+            : '<i class="fas fa-video"></i>';
+        });
+
+      // Search and filter functionality
+      document
+        .getElementById("searchAlumni")
+        .addEventListener("input", filterAlumni);
+      document
+        .getElementById("industryFilter")
+        .addEventListener("change", filterAlumni);
+      document
+        .getElementById("experienceFilter")
+        .addEventListener("change", filterAlumni);
+      document
+        .getElementById("availabilityFilter")
+        .addEventListener("change", filterAlumni);
+
+      function filterAlumni() {
+        const searchTerm = document
+          .getElementById("searchAlumni")
+          .value.toLowerCase();
+        const industryFilter = document.getElementById("industryFilter").value;
+        const experienceFilter =
+          document.getElementById("experienceFilter").value;
+        const availabilityFilter =
+          document.getElementById("availabilityFilter").value;
+
+        const alumniCards = document.querySelectorAll(".alumni-card");
+
+        alumniCards.forEach((card) => {
+          const alumniName = card
+            .querySelector(".alumni-name")
+            .textContent.toLowerCase();
+          const alumniRole = card
+            .querySelector(".alumni-role")
+            .textContent.toLowerCase();
+          const alumniCompany = card
+            .querySelector(".alumni-company")
+            .textContent.toLowerCase();
+          const alumniSkills = Array.from(
+            card.querySelectorAll(".skill-tag")
+          ).map((tag) => tag.textContent.toLowerCase());
+
+          const matchesSearch =
+            alumniName.includes(searchTerm) ||
+            alumniRole.includes(searchTerm) ||
+            alumniCompany.includes(searchTerm) ||
+            alumniSkills.some((skill) => skill.includes(searchTerm));
+
+          const matchesIndustry =
+            !industryFilter ||
+            card
+              .querySelector(".alumni-company")
+              .textContent.includes(industryFilter);
+
+          const matchesExperience =
+            !experienceFilter ||
+            (experienceFilter === "Senior" &&
+              card
+                .querySelector(".alumni-role")
+                .textContent.includes("Senior")) ||
+            (experienceFilter === "Mid" &&
+              !card
+                .querySelector(".alumni-role")
+                .textContent.includes("Senior") &&
+              !card
+                .querySelector(".alumni-role")
+                .textContent.includes("Junior")) ||
+            (experienceFilter === "Junior" &&
+              card
+                .querySelector(".alumni-role")
+                .textContent.includes("Junior"));
+
+          const matchesAvailability =
+            !availabilityFilter ||
+            (availabilityFilter === "Online" &&
+              card.querySelector(".online-dot")) ||
+            (availabilityFilter === "Mentorship" &&
+              card
+                .querySelector(".availability")
+                .textContent.includes("mentorship")) ||
+            (availabilityFilter === "Video" &&
+              card.querySelector(".availability"));
+
+          if (
+            matchesSearch &&
+            matchesIndustry &&
+            matchesExperience &&
+            matchesAvailability
+          ) {
+            card.style.display = "block";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      }
+
+      // NEW: Notification function
+      function showNotification(message, type) {
+        // Create notification element
+        const notification = document.createElement("div");
+        notification.className = `notification ${type}`;
+        notification.innerHTML = `
+          <div class="notification-content">
+            <i class="fas fa-${
+              type === "success" ? "check-circle" : "info-circle"
+            }"></i>
+            <span>${message}</span>
+          </div>
+          <button class="notification-close"><i class="fas fa-times"></i></button>
+        `;
+
+        // Add styles for notification
+        notification.style.cssText = `
+          position: fixed;
+          top: 20px;
+          right: 20px;
+          background: ${
+            type === "success" ? "var(--success)" : "var(--primary)"
+          };
+          color: white;
+          padding: 15px 20px;
+          border-radius: var(--border-radius);
+          box-shadow: var(--box-shadow);
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          z-index: 1000;
+          transform: translateX(150%);
+          transition: transform 0.3s ease;
+          max-width: 400px;
+        `;
+
+        document.body.appendChild(notification);
+
+        // Animate in
+        setTimeout(() => {
+          notification.style.transform = "translateX(0)";
+        }, 100);
+
+        // Close button
+        notification
+          .querySelector(".notification-close")
+          .addEventListener("click", function () {
+            notification.style.transform = "translateX(150%)";
+            setTimeout(() => {
+              document.body.removeChild(notification);
+            }, 300);
+          });
+
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+          if (document.body.contains(notification)) {
+            notification.style.transform = "translateX(150%)";
+            setTimeout(() => {
+              if (document.body.contains(notification)) {
+                document.body.removeChild(notification);
+              }
+            }, 300);
+          }
+        }, 5000);
+      }
+
+      // Alumni data
+      function getAlumniData(alumniId) {
+        const alumni = {
+          "sarah-dev": {
+            id: "sarah-dev",
+            name: "Sarah Developer",
+            avatar: "SD",
+            role: "Senior Frontend Engineer",
+            company: "Google",
+            status: "Online - Active now",
+            initialMessage:
+              "Hi! Thanks for reaching out. I see we share interests in React and TypeScript development.",
+          },
+          "mike-js": {
+            id: "mike-js",
+            name: "Mike JavaScript",
+            avatar: "MJ",
+            role: "Full Stack Developer",
+            company: "Meta",
+            status: "Online now",
+            initialMessage:
+              "Hi there! I noticed we have similar technical backgrounds. How can I help?",
+          },
+          "alex-python": {
+            id: "alex-python",
+            name: "Alex Python",
+            avatar: "AP",
+            role: "Data Science Lead",
+            company: "Microsoft",
+            status: "Available in 2 hours",
+            initialMessage:
+              "Hello! Thanks for connecting. I see you're interested in data science and machine learning.",
+          },
+        };
+
+        return alumni[alumniId] || null;
+      }
+    </script>
+  </body>
+</html>

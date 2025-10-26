@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+      :root {
+        --primary: #4361ee;
+        --primary-light: #4895ef;
+        --secondary: #3f37c9;
+        --success: #4cc9f0;
+        --warning: #f72585;
+        --danger: #f72585;
+        --dark: #2b2d42;
+        --gray: #6c757d;
+        --gray-light: #e9ecef;
+        --light: #f8f9fa;
+        --white: #ffffff;
+        --border-radius: 12px;
+        --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #f5f7fb;
+        color: var(--dark);
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header Styles */
+      header {
+        background: var(--white);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+      }
+
+      .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        color: var(--dark);
+        cursor: pointer;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 1.3rem;
+        color: var(--primary);
+      }
+
+      .logo i {
+        font-size: 1.5rem;
+      }
+
+      .user-menu {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        background: var(--primary);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+      }
+
+      /* Dashboard Layout */
+      .dashboard {
+        display: flex;
+        min-height: calc(100vh - 70px);
+      }
+
+      .sidebar {
+        width: 250px;
+        background: var(--white);
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+        padding: 20px 0;
+        transition: var(--transition);
+        z-index: 99;
+      }
+
+      .sidebar-menu {
+        list-style: none;
+      }
+
+      .sidebar-menu li a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 25px;
+        color: var(--dark);
+        text-decoration: none;
+        transition: var(--transition);
+        font-weight: 500;
+      }
+
+      .sidebar-menu li a:hover {
+        background: rgba(67, 97, 238, 0.05);
+        color: var(--primary);
+      }
+
+      .sidebar-menu li a.active {
+        background: rgba(67, 97, 238, 0.1);
+        color: var(--primary);
+        border-right: 3px solid var(--primary);
+      }
+
+      .sidebar-menu li a i {
+        width: 20px;
+        text-align: center;
+      }
+
+      .main-content {
+        flex: 1;
+        padding: 30px;
+        overflow-x: hidden;
+      }
+
+      /* Jobs Container */
+      .jobs-container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .jobs-header {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        color: white;
+        border-radius: var(--border-radius);
+        padding: 40px;
+        margin-bottom: 30px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .jobs-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="rgba(255,255,255,0.05)"><polygon points="1000,0 1000,100 0,100"></polygon></svg>');
+        background-size: cover;
+      }
+
+      .jobs-header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        position: relative;
+      }
+
+      .jobs-header p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto 25px;
+        position: relative;
+      }
+
+      .jobs-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 40px;
+      }
+
+      .stat-card {
+        background: var(--white);
+        padding: 25px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        text-align: center;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .stat-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+        background: var(--primary);
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .stat-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 10px;
+      }
+
+      .stat-label {
+        color: var(--gray);
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+
+      .jobs-grid {
+        display: grid;
+        grid-template-columns: 1fr 400px;
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .main-content-area {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      .sidebar-area {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      .section-card {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        overflow: hidden;
+      }
+
+      .section-header {
+        padding: 25px;
+        border-bottom: 1px solid var(--gray-light);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .section-header h2 {
+        font-size: 1.4rem;
+        color: var(--dark);
+      }
+
+      .section-content {
+        padding: 25px;
+      }
+
+      /* Filters Section */
+      .filters-container {
+        background: var(--white);
+        padding: 25px;
+        border-radius: var(--border-radius);
+        margin-bottom: 25px;
+        box-shadow: var(--box-shadow);
+      }
+
+      .filters-row {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr auto;
+        gap: 15px;
+        align-items: end;
+      }
+
+      .search-box {
+        position: relative;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 12px 15px 12px 45px;
+        border: 1px solid var(--gray-light);
+        border-radius: var(--border-radius);
+        font-size: 0.9rem;
+        transition: var(--transition);
+      }
+
+      .search-input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+      }
+
+      .search-box i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gray);
+      }
+
+      .filter-select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid var(--gray-light);
+        border-radius: var(--border-radius);
+        background: var(--white);
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+
+      .filter-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .filter-label {
+        font-size: 0.8rem;
+        color: var(--gray);
+        font-weight: 500;
+      }
+
+      .btn {
+        padding: 12px 20px;
+        border: none;
+        border-radius: var(--border-radius);
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        justify-content: center;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: var(--secondary);
+        transform: translateY(-2px);
+      }
+
+      .advanced-filters {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid var(--gray-light);
+        display: none;
+      }
+
+      .advanced-filters.active {
+        display: block;
+      }
+
+      .filter-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .filter-chip {
+        background: var(--white);
+        border: 1px solid var(--gray-light);
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .filter-chip.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+
+      .toggle-advanced {
+        background: none;
+        border: none;
+        color: var(--primary);
+        font-size: 0.9rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 10px;
+      }
+
+      /* Job Cards */
+      .jobs-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .job-card {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        padding: 30px;
+        transition: var(--transition);
+        border: 1px solid var(--gray-light);
+        position: relative;
+      }
+
+      .job-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        border-color: var(--primary);
+      }
+
+      .job-card.featured {
+        border: 2px solid var(--warning);
+        background: linear-gradient(135deg, #fff8e6, var(--white));
+      }
+
+      .job-card.featured::before {
+        content: "FEATURED";
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: var(--warning);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        z-index: 2;
+      }
+
+      .job-card.urgent {
+        border-left: 4px solid var(--danger);
+      }
+
+      .job-card.high-match {
+        border-left: 4px solid var(--success);
+      }
+
+      .match-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: var(--success);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        z-index: 2;
+      }
+
+      .job-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      .company-logo {
+        width: 70px;
+        height: 70px;
+        background: var(--light);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: var(--primary);
+        font-size: 1.2rem;
+        flex-shrink: 0;
+        border: 1px solid var(--gray-light);
+      }
+
+      .job-info {
+        flex: 1;
+      }
+
+      .job-title {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: var(--dark);
+        margin-bottom: 8px;
+      }
+
+      .company-name {
+        font-size: 1.1rem;
+        color: var(--primary);
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
+
+      .job-meta {
+        display: flex;
+        gap: 20px;
+        font-size: 0.9rem;
+        color: var(--gray);
+        margin-bottom: 15px;
+      }
+
+      .job-meta span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .job-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      .job-tag {
+        background: rgba(67, 97, 238, 0.1);
+        color: var(--primary);
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+
+      .job-tag.salary {
+        background: rgba(76, 201, 240, 0.1);
+        color: #4cc9f0;
+      }
+
+      .job-tag.remote {
+        background: rgba(120, 224, 143, 0.1);
+        color: #78e08f;
+      }
+
+      .job-description {
+        color: var(--gray);
+        line-height: 1.6;
+        margin-bottom: 20px;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .job-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid var(--gray-light);
+        padding-top: 20px;
+      }
+
+      .job-posted {
+        font-size: 0.8rem;
+        color: var(--gray);
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 10px;
+      }
+
+      .btn-apply {
+        padding: 10px 20px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        transition: var(--transition);
+        font-weight: 500;
+      }
+
+      .btn-apply:hover {
+        background: var(--secondary);
+        transform: translateY(-2px);
+      }
+
+      .btn-save {
+        padding: 10px 15px;
+        background: var(--white);
+        border: 1px solid var(--gray-light);
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        transition: var(--transition);
+        color: var(--gray);
+      }
+
+      .btn-save:hover {
+        background: var(--light);
+        color: var(--primary);
+      }
+
+      .btn-save.saved {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+
+      /* Quick Apply Section */
+      .quick-apply {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 25px;
+        box-shadow: var(--box-shadow);
+        margin-bottom: 25px;
+      }
+
+      .apply-header {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .apply-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .apply-stat {
+        text-align: center;
+        padding: 15px;
+        background: var(--light);
+        border-radius: var(--border-radius);
+      }
+
+      .apply-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 5px;
+      }
+
+      .apply-label {
+        font-size: 0.8rem;
+        color: var(--gray);
+      }
+
+      /* Top Companies */
+      .companies-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 15px;
+      }
+
+      .company-card {
+        text-align: center;
+        padding: 20px;
+        background: var(--light);
+        border-radius: var(--border-radius);
+        transition: var(--transition);
+        cursor: pointer;
+      }
+
+      .company-card:hover {
+        background: rgba(67, 97, 238, 0.05);
+        transform: translateY(-3px);
+      }
+
+      .company-logo-small {
+        width: 50px;
+        height: 50px;
+        background: var(--white);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 10px;
+        font-weight: 700;
+        color: var(--primary);
+        border: 1px solid var(--gray-light);
+      }
+
+      .company-name-small {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--dark);
+      }
+
+      .job-count {
+        font-size: 0.7rem;
+        color: var(--gray);
+        margin-top: 5px;
+      }
+
+      /* Job Alerts */
+      .alert-card {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        color: white;
+        border-radius: var(--border-radius);
+        padding: 25px;
+        text-align: center;
+      }
+
+      .alert-card h3 {
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+      }
+
+      .alert-card p {
+        margin-bottom: 20px;
+        opacity: 0.9;
+        font-size: 0.9rem;
+      }
+
+      /* Salary Insights */
+      .salary-chart {
+        background: var(--light);
+        padding: 20px;
+        border-radius: var(--border-radius);
+        margin-bottom: 15px;
+      }
+
+      .salary-bar {
+        height: 8px;
+        background: var(--gray-light);
+        border-radius: 4px;
+        margin-bottom: 10px;
+        overflow: hidden;
+      }
+
+      .salary-fill {
+        height: 100%;
+        background: var(--primary);
+        border-radius: 4px;
+      }
+
+      .salary-info {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        color: var(--gray);
+      }
+
+      /* Pagination */
+      .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        margin-top: 40px;
+      }
+
+      .pagination-btn {
+        padding: 10px 20px;
+        border: 1px solid var(--gray-light);
+        background: var(--white);
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .pagination-btn:hover:not(:disabled) {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+
+      .pagination-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .pagination-numbers {
+        display: flex;
+        gap: 8px;
+      }
+
+      .page-number {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--gray-light);
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .page-number.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+
+      .page-number:hover:not(.active) {
+        background: var(--light);
+      }
+
+      /* Empty State */
+      .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--gray);
+      }
+
+      .empty-state i {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        color: var(--gray-light);
+      }
+
+      .empty-state h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: var(--dark);
+      }
+
+      /* New Features */
+      .match-score {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+
+      .match-bar {
+        flex: 1;
+        height: 6px;
+        background: var(--gray-light);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .match-fill {
+        height: 100%;
+        background: var(--success);
+        border-radius: 3px;
+      }
+
+      .match-percent {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--success);
+      }
+
+      .trending-jobs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .trending-job {
+        background: rgba(67, 97, 238, 0.05);
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        color: var(--primary);
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .trending-job:hover {
+        background: rgba(67, 97, 238, 0.1);
+      }
+
+      .skill-match {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 15px;
+      }
+
+      .skill-tag {
+        background: rgba(76, 201, 240, 0.1);
+        color: #4cc9f0;
+        padding: 4px 10px;
+        border-radius: 15px;
+        font-size: 0.7rem;
+        font-weight: 500;
+      }
+
+      .skill-tag.missing {
+        background: rgba(247, 37, 133, 0.1);
+        color: var(--danger);
+      }
+
+      /* Real-time Updates */
+      .live-updates {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 15px;
+        box-shadow: var(--box-shadow);
+        margin-bottom: 25px;
+      }
+
+      .update-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        border-bottom: 1px solid var(--gray-light);
+      }
+
+      .update-item:last-child {
+        border-bottom: none;
+      }
+
+      .update-icon {
+        width: 30px;
+        height: 30px;
+        background: rgba(67, 97, 238, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        font-size: 0.8rem;
+      }
+
+      .update-text {
+        font-size: 0.85rem;
+        color: var(--gray);
+      }
+
+      .update-time {
+        font-size: 0.7rem;
+        color: var(--gray-light);
+        margin-left: auto;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1200px) {
+        .jobs-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .filters-row {
+          grid-template-columns: 1fr 1fr;
+          gap: 15px;
+        }
+
+        .search-box {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (max-width: 992px) {
+        .dashboard {
+          flex-direction: column;
+        }
+
+        .sidebar {
+          width: 100%;
+          position: fixed;
+          top: 70px;
+          left: -100%;
+          height: calc(100vh - 70px);
+          overflow-y: auto;
+          transition: var(--transition);
+        }
+
+        .sidebar.active {
+          left: 0;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+
+        .main-content {
+          padding: 20px;
+        }
+
+        .jobs-header h1 {
+          font-size: 2rem;
+        }
+
+        .jobs-stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .job-header {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .company-logo {
+          align-self: center;
+        }
+
+        .job-meta {
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+
+        .job-actions {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .action-buttons {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .filters-row {
+          grid-template-columns: 1fr;
+        }
+
+        .jobs-stats {
+          grid-template-columns: 1fr;
+        }
+
+        .companies-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 576px) {
+        .jobs-header {
+          padding: 30px 20px;
+        }
+
+        .jobs-header h1 {
+          font-size: 1.8rem;
+        }
+
+        .section-header {
+          padding: 20px;
+        }
+
+        .section-content {
+          padding: 20px;
+        }
+
+        .job-card {
+          padding: 20px;
+        }
+
+        .pagination {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="logo">
+            <i class="fas fa-route"></i>
+            <span>Pathfinder AI</span>
+          </div>
+          <div class="user-menu">
+            <span>Welcome, <%= user.name %></span>
+            <div class="user-avatar">
+              <%= user.name.charAt(0).toUpperCase() %>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <div class="dashboard">
+      <aside class="sidebar" id="sidebar">
+        <ul class="sidebar-menu">
+          <li>
+            <a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a>
+          </li>
+          <li>
+            <a href="/career-path"><i class="fas fa-map"></i> Career Path</a>
+          </li>
+          <li>
+            <a href="/skill-builder"
+              ><i class="fas fa-graduation-cap"></i> Skill Builder</a
+            >
+          </li>
+          <li>
+            <a href="/projects"
+              ><i class="fas fa-project-diagram"></i> Projects</a
+            >
+          </li>
+          <li>
+            <a href="/mock-interview"
+              ><i class="fas fa-comments"></i> Mock Interview</a
+            >
+          </li>
+          <li>
+            <a href="/talent-scout"
+              ><i class="fas fa-bullhorn"></i> Talent Scout</a
+            >
+          </li>
+          <li>
+            <a href="/community"><i class="fas fa-users"></i> Community</a>
+          </li>
+          <li>
+            <a href="/jobs" class="active"
+              ><i class="fas fa-briefcase"></i> Job Board</a
+            >
+          </li>
+          <li>
+            <a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </li>
+        </ul>
+      </aside>
+
+      <main class="main-content">
+        <div class="jobs-container">
+          <!-- Jobs Header -->
+          <div class="jobs-header">
+            <h1>Find Your Dream Tech Job</h1>
+            <p>
+              Discover opportunities from top companies and startups. Get
+              matched with roles that fit your skills and career goals.
+            </p>
+            <div class="apply-stats" style="max-width: 400px; margin: 0 auto">
+              <div class="apply-stat">
+                <div class="apply-value">1,247</div>
+                <div class="apply-label">Active Jobs</div>
+              </div>
+              <div class="apply-stat">
+                <div class="apply-value">327</div>
+                <div class="apply-label">Hired This Month</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Jobs Stats -->
+          <div class="jobs-stats">
+            <div class="stat-card">
+              <div class="stat-value">94%</div>
+              <div class="stat-label">Match Accuracy</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">3.2 days</div>
+              <div class="stat-label">Avg. Response Time</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">$125K</div>
+              <div class="stat-label">Avg. Salary</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">89%</div>
+              <div class="stat-label">Remote Opportunities</div>
+            </div>
+          </div>
+
+          <div class="jobs-grid">
+            <!-- Main Content -->
+            <div class="main-content-area">
+              <!-- Live Updates -->
+              <div class="live-updates">
+                <div class="update-item">
+                  <div class="update-icon">
+                    <i class="fas fa-bolt"></i>
+                  </div>
+                  <div class="update-text">
+                    Google just posted 5 new Senior Frontend positions
+                  </div>
+                  <div class="update-time">2 min ago</div>
+                </div>
+                <div class="update-item">
+                  <div class="update-icon">
+                    <i class="fas fa-user-check"></i>
+                  </div>
+                  <div class="update-text">
+                    Sarah from Microsoft viewed your profile
+                  </div>
+                  <div class="update-time">15 min ago</div>
+                </div>
+                <div class="update-item">
+                  <div class="update-icon">
+                    <i class="fas fa-chart-line"></i>
+                  </div>
+                  <div class="update-text">
+                    Remote Full Stack Developer jobs increased by 12% this week
+                  </div>
+                  <div class="update-time">1 hour ago</div>
+                </div>
+              </div>
+
+              <!-- Filters -->
+              <div class="filters-container">
+                <div class="filters-row">
+                  <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input
+                      type="text"
+                      placeholder="Search jobs, companies, or skills..."
+                      class="search-input"
+                      id="searchInput"
+                    />
+                  </div>
+                  <div class="filter-group">
+                    <div class="filter-label">Location</div>
+                    <select class="filter-select" id="locationFilter">
+                      <option value="">Any Location</option>
+                      <option value="remote">Remote</option>
+                      <option value="us">United States</option>
+                      <option value="europe">Europe</option>
+                      <option value="asia">Asia</option>
+                    </select>
+                  </div>
+                  <div class="filter-group">
+                    <div class="filter-label">Experience</div>
+                    <select class="filter-select" id="experienceFilter">
+                      <option value="">Any Experience</option>
+                      <option value="entry">Entry Level</option>
+                      <option value="mid">Mid Level</option>
+                      <option value="senior">Senior</option>
+                    </select>
+                  </div>
+                  <button class="btn btn-primary" id="applyFilters">
+                    <i class="fas fa-filter"></i> Filter
+                  </button>
+                </div>
+
+                <!-- Advanced Filters -->
+                <button class="toggle-advanced" id="toggleAdvanced">
+                  <i class="fas fa-sliders-h"></i> Advanced Filters
+                  <i class="fas fa-chevron-down" id="advancedArrow"></i>
+                </button>
+
+                <div class="advanced-filters" id="advancedFilters">
+                  <div class="filter-group">
+                    <div class="filter-label">Salary Range</div>
+                    <div class="filter-chips">
+                      <div class="filter-chip" data-salary="50">$50K+</div>
+                      <div class="filter-chip" data-salary="100">$100K+</div>
+                      <div class="filter-chip" data-salary="150">$150K+</div>
+                      <div class="filter-chip active" data-salary="200">
+                        $200K+
+                      </div>
+                    </div>
+                  </div>
+                  <div class="filter-group">
+                    <div class="filter-label">Job Type</div>
+                    <div class="filter-chips">
+                      <div class="filter-chip active" data-type="fulltime">
+                        Full-time
+                      </div>
+                      <div class="filter-chip" data-type="parttime">
+                        Part-time
+                      </div>
+                      <div class="filter-chip" data-type="contract">
+                        Contract
+                      </div>
+                      <div class="filter-chip" data-type="internship">
+                        Internship
+                      </div>
+                    </div>
+                  </div>
+                  <div class="filter-group">
+                    <div class="filter-label">Technologies</div>
+                    <div class="filter-chips">
+                      <div class="filter-chip" data-tech="react">React</div>
+                      <div class="filter-chip" data-tech="node">Node.js</div>
+                      <div class="filter-chip" data-tech="python">Python</div>
+                      <div class="filter-chip" data-tech="aws">AWS</div>
+                      <div class="filter-chip active" data-tech="javascript">
+                        JavaScript
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Trending Jobs -->
+              <div class="section-card">
+                <div class="section-header">
+                  <h2>Trending Skills</h2>
+                </div>
+                <div class="section-content">
+                  <div class="trending-jobs">
+                    <div class="trending-job">React Native</div>
+                    <div class="trending-job">TypeScript</div>
+                    <div class="trending-job">AWS</div>
+                    <div class="trending-job">Machine Learning</div>
+                    <div class="trending-job">DevOps</div>
+                    <div class="trending-job">UI/UX Design</div>
+                    <div class="trending-job">GraphQL</div>
+                    <div class="trending-job">Cybersecurity</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Jobs List -->
+              <div class="section-card">
+                <div class="section-header">
+                  <h2>Recommended Jobs</h2>
+                  <span
+                    class="job-count"
+                    style="color: var(--gray); font-size: 0.9rem"
+                    >1,247 jobs found</span
+                  >
+                </div>
+                <div class="section-content">
+                  <div class="jobs-list">
+                    <!-- Job 1 - Featured -->
+                    <div class="job-card featured high-match">
+                      <div class="match-badge">95% Match</div>
+                      <div class="job-header">
+                        <div class="company-logo">G</div>
+                        <div class="job-info">
+                          <div class="job-title">Senior Frontend Engineer</div>
+                          <div class="company-name">Google</div>
+                          <div class="job-meta">
+                            <span
+                              ><i class="fas fa-map-marker-alt"></i> Mountain
+                              View, CA • Remote</span
+                            >
+                            <span><i class="fas fa-clock"></i> Full-time</span>
+                            <span
+                              ><i class="fas fa-briefcase"></i> 5+ years
+                              experience</span
+                            >
+                          </div>
+                          <div class="match-score">
+                            <div class="match-bar">
+                              <div class="match-fill" style="width: 95%"></div>
+                            </div>
+                            <div class="match-percent">95% Match</div>
+                          </div>
+                          <div class="skill-match">
+                            <div class="skill-tag">React</div>
+                            <div class="skill-tag">TypeScript</div>
+                            <div class="skill-tag">UI/UX</div>
+                            <div class="skill-tag missing">GraphQL</div>
+                          </div>
+                          <div class="job-tags">
+                            <span class="job-tag">React</span>
+                            <span class="job-tag">TypeScript</span>
+                            <span class="job-tag">UI/UX</span>
+                            <span class="job-tag salary">$180K - $250K</span>
+                            <span class="job-tag remote">Remote Friendly</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="job-description">
+                        Join Google's frontend team to build the next generation
+                        of web applications. We're looking for experienced
+                        engineers who are passionate about creating beautiful,
+                        performant user interfaces. You'll work with modern
+                        technologies and have a significant impact on millions
+                        of users worldwide.
+                      </div>
+                      <div class="job-actions">
+                        <div class="job-posted">
+                          <i class="fas fa-bolt"></i> Posted 2 hours ago • 24
+                          applicants
+                        </div>
+                        <div class="action-buttons">
+                          <button class="btn-save">
+                            <i class="far fa-bookmark"></i> Save
+                          </button>
+                          <button class="btn-apply">
+                            <i class="fas fa-paper-plane"></i> Quick Apply
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Job 2 -->
+                    <div class="job-card high-match">
+                      <div class="match-badge">88% Match</div>
+                      <div class="job-header">
+                        <div
+                          class="company-logo"
+                          style="background: #1877f2; color: white"
+                        >
+                          f
+                        </div>
+                        <div class="job-info">
+                          <div class="job-title">Full Stack Developer</div>
+                          <div class="company-name">Meta</div>
+                          <div class="job-meta">
+                            <span
+                              ><i class="fas fa-map-marker-alt"></i> Remote •
+                              Global</span
+                            >
+                            <span><i class="fas fa-clock"></i> Full-time</span>
+                            <span
+                              ><i class="fas fa-briefcase"></i> 3+ years
+                              experience</span
+                            >
+                          </div>
+                          <div class="match-score">
+                            <div class="match-bar">
+                              <div class="match-fill" style="width: 88%"></div>
+                            </div>
+                            <div class="match-percent">88% Match</div>
+                          </div>
+                          <div class="skill-match">
+                            <div class="skill-tag">React</div>
+                            <div class="skill-tag">Node.js</div>
+                            <div class="skill-tag">GraphQL</div>
+                            <div class="skill-tag">MongoDB</div>
+                          </div>
+                          <div class="job-tags">
+                            <span class="job-tag">React</span>
+                            <span class="job-tag">Node.js</span>
+                            <span class="job-tag">GraphQL</span>
+                            <span class="job-tag salary">$140K - $200K</span>
+                            <span class="job-tag remote">Fully Remote</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="job-description">
+                        Meta is looking for a Full Stack Developer to join our
+                        platform team. You'll be working on scalable systems
+                        that serve billions of users. Experience with React,
+                        Node.js, and database design is essential. This is a
+                        fully remote position with competitive compensation and
+                        benefits.
+                      </div>
+                      <div class="job-actions">
+                        <div class="job-posted">
+                          <i class="fas fa-clock"></i> Posted 1 day ago • 18
+                          applicants
+                        </div>
+                        <div class="action-buttons">
+                          <button class="btn-save">
+                            <i class="far fa-bookmark"></i> Save
+                          </button>
+                          <button class="btn-apply">
+                            <i class="fas fa-paper-plane"></i> Quick Apply
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Job 3 - Urgent -->
+                    <div class="job-card urgent">
+                      <div class="match-badge">76% Match</div>
+                      <div class="job-header">
+                        <div
+                          class="company-logo"
+                          style="background: #ff9900; color: white"
+                        >
+                          A
+                        </div>
+                        <div class="job-info">
+                          <div class="job-title">DevOps Engineer</div>
+                          <div class="company-name">Amazon Web Services</div>
+                          <div class="job-meta">
+                            <span
+                              ><i class="fas fa-map-marker-alt"></i> Seattle, WA
+                              • Hybrid</span
+                            >
+                            <span><i class="fas fa-clock"></i> Full-time</span>
+                            <span
+                              ><i class="fas fa-briefcase"></i> 4+ years
+                              experience</span
+                            >
+                          </div>
+                          <div class="match-score">
+                            <div class="match-bar">
+                              <div class="match-fill" style="width: 76%"></div>
+                            </div>
+                            <div class="match-percent">76% Match</div>
+                          </div>
+                          <div class="skill-match">
+                            <div class="skill-tag">AWS</div>
+                            <div class="skill-tag">Kubernetes</div>
+                            <div class="skill-tag missing">Terraform</div>
+                            <div class="skill-tag missing">Docker</div>
+                          </div>
+                          <div class="job-tags">
+                            <span class="job-tag">AWS</span>
+                            <span class="job-tag">Kubernetes</span>
+                            <span class="job-tag">Terraform</span>
+                            <span class="job-tag salary">$160K - $220K</span>
+                            <span
+                              class="job-tag"
+                              style="
+                                background: rgba(247, 37, 133, 0.1);
+                                color: #f72585;
+                              "
+                              >Urgent Hiring</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <div class="job-description">
+                        AWS is seeking a DevOps Engineer to help build and
+                        maintain our cloud infrastructure. You'll work with
+                        cutting-edge technologies and be responsible for
+                        ensuring high availability and scalability. This role
+                        requires strong experience with AWS services,
+                        containerization, and infrastructure as code.
+                      </div>
+                      <div class="job-actions">
+                        <div class="job-posted">
+                          <i class="fas fa-fire"></i> Posted 3 hours ago • 32
+                          applicants
+                        </div>
+                        <div class="action-buttons">
+                          <button class="btn-save">
+                            <i class="far fa-bookmark"></i> Save
+                          </button>
+                          <button class="btn-apply">
+                            <i class="fas fa-paper-plane"></i> Quick Apply
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Job 4 -->
+                    <div class="job-card">
+                      <div class="match-badge">82% Match</div>
+                      <div class="job-header">
+                        <div
+                          class="company-logo"
+                          style="background: #7fba00; color: white"
+                        >
+                          MS
+                        </div>
+                        <div class="job-info">
+                          <div class="job-title">Machine Learning Engineer</div>
+                          <div class="company-name">Microsoft</div>
+                          <div class="job-meta">
+                            <span
+                              ><i class="fas fa-map-marker-alt"></i> Redmond, WA
+                              • Remote</span
+                            >
+                            <span><i class="fas fa-clock"></i> Full-time</span>
+                            <span
+                              ><i class="fas fa-briefcase"></i> 2+ years
+                              experience</span
+                            >
+                          </div>
+                          <div class="match-score">
+                            <div class="match-bar">
+                              <div class="match-fill" style="width: 82%"></div>
+                            </div>
+                            <div class="match-percent">82% Match</div>
+                          </div>
+                          <div class="skill-match">
+                            <div class="skill-tag">Python</div>
+                            <div class="skill-tag">TensorFlow</div>
+                            <div class="skill-tag">Azure</div>
+                            <div class="skill-tag missing">PyTorch</div>
+                          </div>
+                          <div class="job-tags">
+                            <span class="job-tag">Python</span>
+                            <span class="job-tag">TensorFlow</span>
+                            <span class="job-tag">Azure</span>
+                            <span class="job-tag salary">$130K - $190K</span>
+                            <span class="job-tag remote">Remote Option</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="job-description">
+                        Join Microsoft's AI team to develop cutting-edge machine
+                        learning solutions. You'll work on projects that impact
+                        millions of users and have access to vast datasets.
+                        Strong Python skills and experience with ML frameworks
+                        are required. This position offers excellent growth
+                        opportunities.
+                      </div>
+                      <div class="job-actions">
+                        <div class="job-posted">
+                          <i class="fas fa-clock"></i> Posted 2 days ago • 28
+                          applicants
+                        </div>
+                        <div class="action-buttons">
+                          <button class="btn-save saved">
+                            <i class="fas fa-bookmark"></i> Saved
+                          </button>
+                          <button class="btn-apply">
+                            <i class="fas fa-paper-plane"></i> Quick Apply
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pagination -->
+              <div class="pagination">
+                <button class="pagination-btn" disabled>
+                  <i class="fas fa-chevron-left"></i> Previous
+                </button>
+                <div class="pagination-numbers">
+                  <div class="page-number active">1</div>
+                  <div class="page-number">2</div>
+                  <div class="page-number">3</div>
+                  <div class="page-number">4</div>
+                  <div class="page-number">5</div>
+                </div>
+                <button class="pagination-btn">
+                  Next <i class="fas fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar-area">
+              <!-- Quick Apply -->
+              <div class="quick-apply">
+                <div class="apply-header">
+                  <h3>Quick Apply</h3>
+                  <p style="color: var(--gray); font-size: 0.9rem">
+                    Your profile is 85% complete
+                  </p>
+                </div>
+                <div class="apply-stats">
+                  <div class="apply-stat">
+                    <div class="apply-value">12</div>
+                    <div class="apply-label">Applications</div>
+                  </div>
+                  <div class="apply-stat">
+                    <div class="apply-value">3</div>
+                    <div class="apply-label">Interviews</div>
+                  </div>
+                </div>
+                <button class="btn btn-primary" style="width: 100%">
+                  <i class="fas fa-sync-alt"></i> Update Profile
+                </button>
+              </div>
+
+              <!-- Top Companies -->
+              <div class="section-card">
+                <div class="section-header">
+                  <h2>Top Companies</h2>
+                </div>
+                <div class="section-content">
+                  <div class="companies-grid">
+                    <div class="company-card">
+                      <div class="company-logo-small">G</div>
+                      <div class="company-name-small">Google</div>
+                      <div class="job-count">24 jobs</div>
+                    </div>
+                    <div class="company-card">
+                      <div
+                        class="company-logo-small"
+                        style="background: #1877f2; color: white"
+                      >
+                        f
+                      </div>
+                      <div class="company-name-small">Meta</div>
+                      <div class="job-count">18 jobs</div>
+                    </div>
+                    <div class="company-card">
+                      <div
+                        class="company-logo-small"
+                        style="background: #ff9900; color: white"
+                      >
+                        A
+                      </div>
+                      <div class="company-name-small">Amazon</div>
+                      <div class="job-count">32 jobs</div>
+                    </div>
+                    <div class="company-card">
+                      <div
+                        class="company-logo-small"
+                        style="background: #7fba00; color: white"
+                      >
+                        MS
+                      </div>
+                      <div class="company-name-small">Microsoft</div>
+                      <div class="job-count">21 jobs</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Job Alerts -->
+              <div class="alert-card">
+                <h3>Get Job Alerts</h3>
+                <p>Receive personalized job matches in your inbox</p>
+                <button
+                  class="btn"
+                  style="
+                    background: white;
+                    color: var(--primary);
+                    border: none;
+                    padding: 10px 20px;
+                    border-radius: var(--border-radius);
+                    cursor: pointer;
+                  "
+                >
+                  <i class="fas fa-bell"></i> Set Up Alerts
+                </button>
+              </div>
+
+              <!-- Salary Insights -->
+              <div class="section-card">
+                <div class="section-header">
+                  <h2>Salary Insights</h2>
+                </div>
+                <div class="section-content">
+                  <div class="salary-chart">
+                    <div class="salary-bar">
+                      <div class="salary-fill" style="width: 75%"></div>
+                    </div>
+                    <div class="salary-info">
+                      <span>Frontend Developer</span>
+                      <span>$125K avg</span>
+                    </div>
+                  </div>
+                  <div class="salary-chart">
+                    <div class="salary-bar">
+                      <div class="salary-fill" style="width: 85%"></div>
+                    </div>
+                    <div class="salary-info">
+                      <span>Full Stack</span>
+                      <span>$140K avg</span>
+                    </div>
+                  </div>
+                  <div class="salary-chart">
+                    <div class="salary-bar">
+                      <div class="salary-fill" style="width: 90%"></div>
+                    </div>
+                    <div class="salary-info">
+                      <span>DevOps</span>
+                      <span>$155K avg</span>
+                    </div>
+                  </div>
+                  <div class="salary-chart">
+                    <div class="salary-bar">
+                      <div class="salary-fill" style="width: 95%"></div>
+                    </div>
+                    <div class="salary-info">
+                      <span>Machine Learning</span>
+                      <span>$165K avg</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Application Tips -->
+              <div class="section-card">
+                <div class="section-header">
+                  <h2>Application Tips</h2>
+                </div>
+                <div class="section-content">
+                  <div class="update-item">
+                    <div class="update-icon">
+                      <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="update-text">
+                      Tailor your resume to match job keywords
+                    </div>
+                  </div>
+                  <div class="update-item">
+                    <div class="update-icon">
+                      <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="update-text">
+                      Apply within 3 days for best response rates
+                    </div>
+                  </div>
+                  <div class="update-item">
+                    <div class="update-icon">
+                      <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="update-text">
+                      Include quantifiable achievements in your experience
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      // Mobile menu toggle
+      document
+        .getElementById("menuToggle")
+        .addEventListener("click", function () {
+          document.getElementById("sidebar").classList.toggle("active");
+        });
+
+      // Advanced filters toggle
+      const toggleAdvanced = document.getElementById("toggleAdvanced");
+      const advancedFilters = document.getElementById("advancedFilters");
+      const advancedArrow = document.getElementById("advancedArrow");
+
+      toggleAdvanced.addEventListener("click", function () {
+        advancedFilters.classList.toggle("active");
+        advancedArrow.classList.toggle("fa-chevron-down");
+        advancedArrow.classList.toggle("fa-chevron-up");
+      });
+
+      // Filter chips functionality
+      document.querySelectorAll(".filter-chip").forEach((chip) => {
+        chip.addEventListener("click", function () {
+          this.classList.toggle("active");
+          updateJobMatches();
+        });
+      });
+
+      // Search functionality
+      const searchInput = document.getElementById("searchInput");
+      searchInput.addEventListener("input", function () {
+        filterJobs();
+      });
+
+      // Location and experience filters
+      const locationFilter = document.getElementById("locationFilter");
+      const experienceFilter = document.getElementById("experienceFilter");
+
+      locationFilter.addEventListener("change", filterJobs);
+      experienceFilter.addEventListener("change", filterJobs);
+
+      // Apply filters
+      document
+        .getElementById("applyFilters")
+        .addEventListener("click", function () {
+          filterJobs();
+          alert("Filters applied! Showing matching jobs...");
+        });
+
+      // Filter jobs based on search and filters
+      function filterJobs() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const locationValue = locationFilter.value;
+        const experienceValue = experienceFilter.value;
+
+        const jobCards = document.querySelectorAll(".job-card");
+        let visibleCount = 0;
+
+        jobCards.forEach((card) => {
+          const jobTitle = card
+            .querySelector(".job-title")
+            .textContent.toLowerCase();
+          const companyName = card
+            .querySelector(".company-name")
+            .textContent.toLowerCase();
+          const jobTags = card
+            .querySelector(".job-tags")
+            .textContent.toLowerCase();
+          const jobMeta = card
+            .querySelector(".job-meta")
+            .textContent.toLowerCase();
+
+          // Check if job matches search term
+          const matchesSearch =
+            jobTitle.includes(searchTerm) ||
+            companyName.includes(searchTerm) ||
+            jobTags.includes(searchTerm);
+
+          // Check if job matches location filter
+          let matchesLocation = true;
+          if (locationValue) {
+            if (locationValue === "remote") {
+              matchesLocation = jobMeta.includes("remote");
+            } else {
+              matchesLocation = jobMeta.includes(locationValue);
+            }
+          }
+
+          // Check if job matches experience filter
+          let matchesExperience = true;
+          if (experienceValue) {
+            if (experienceValue === "entry") {
+              matchesExperience =
+                jobMeta.includes("entry") ||
+                jobMeta.includes("0") ||
+                jobMeta.includes("1+");
+            } else if (experienceValue === "mid") {
+              matchesExperience =
+                jobMeta.includes("mid") ||
+                jobMeta.includes("2+") ||
+                jobMeta.includes("3+");
+            } else if (experienceValue === "senior") {
+              matchesExperience =
+                jobMeta.includes("senior") ||
+                jobMeta.includes("5+") ||
+                jobMeta.includes("7+");
+            }
+          }
+
+          if (matchesSearch && matchesLocation && matchesExperience) {
+            card.style.display = "block";
+            visibleCount++;
+          } else {
+            card.style.display = "none";
+          }
+        });
+
+        // Update job count
+        document.querySelector(
+          ".job-count"
+        ).textContent = `${visibleCount} jobs found`;
+      }
+
+      // Update job matches based on advanced filters
+      function updateJobMatches() {
+        const salaryChips = document.querySelectorAll(
+          ".filter-chip[data-salary]"
+        );
+        const typeChips = document.querySelectorAll(".filter-chip[data-type]");
+        const techChips = document.querySelectorAll(".filter-chip[data-tech]");
+
+        const activeSalary = Array.from(salaryChips).filter((chip) =>
+          chip.classList.contains("active")
+        );
+        const activeTypes = Array.from(typeChips).filter((chip) =>
+          chip.classList.contains("active")
+        );
+        const activeTechs = Array.from(techChips).filter((chip) =>
+          chip.classList.contains("active")
+        );
+
+        // In a real application, this would make an API call to update matches
+        // For this demo, we'll just show a message
+        if (
+          activeSalary.length > 0 ||
+          activeTypes.length > 0 ||
+          activeTechs.length > 0
+        ) {
+          console.log("Updating job matches based on advanced filters");
+        }
+      }
+
+      // Save job functionality
+      document.querySelectorAll(".btn-save").forEach((button) => {
+        button.addEventListener("click", function () {
+          const jobTitle =
+            this.closest(".job-card").querySelector(".job-title").textContent;
+          const companyName =
+            this.closest(".job-card").querySelector(
+              ".company-name"
+            ).textContent;
+
+          if (this.classList.contains("saved")) {
+            this.classList.remove("saved");
+            this.innerHTML = '<i class="far fa-bookmark"></i> Save';
+            // In a real app, this would call an API to remove from saved jobs
+            showNotification(
+              `Removed ${jobTitle} at ${companyName} from saved jobs`,
+              "info"
+            );
+          } else {
+            this.classList.add("saved");
+            this.innerHTML = '<i class="fas fa-bookmark"></i> Saved';
+            // In a real app, this would call an API to save the job
+            showNotification(`Saved ${jobTitle} at ${companyName}`, "success");
+          }
+        });
+      });
+
+      // Apply job functionality
+      document.querySelectorAll(".btn-apply").forEach((button) => {
+        button.addEventListener("click", function () {
+          const jobTitle =
+            this.closest(".job-card").querySelector(".job-title").textContent;
+          const companyName =
+            this.closest(".job-card").querySelector(
+              ".company-name"
+            ).textContent;
+
+          // In a real app, this would submit an application
+          showNotification(
+            `Application sent for ${jobTitle} at ${companyName}! Good luck!`,
+            "success"
+          );
+          this.innerHTML = '<i class="fas fa-check"></i> Applied';
+          this.disabled = true;
+          this.style.background = "var(--success)";
+
+          // Update application count
+          const applyValue = document.querySelector(".apply-stat .apply-value");
+          applyValue.textContent = parseInt(applyValue.textContent) + 1;
+        });
+      });
+
+      // Company cards
+      document.querySelectorAll(".company-card").forEach((card) => {
+        card.addEventListener("click", function () {
+          const companyName = this.querySelector(
+            ".company-name-small"
+          ).textContent;
+          // In a real app, this would filter jobs by company
+          showNotification(`Showing all jobs at ${companyName}`, "info");
+        });
+      });
+
+      // Pagination
+      document.querySelectorAll(".page-number").forEach((number) => {
+        number.addEventListener("click", function () {
+          document
+            .querySelectorAll(".page-number")
+            .forEach((n) => n.classList.remove("active"));
+          this.classList.add("active");
+          // In a real app, this would load the selected page
+          showNotification(`Loading page ${this.textContent}...`, "info");
+        });
+      });
+
+      // Set up job alerts
+      document
+        .querySelector(".alert-card .btn")
+        .addEventListener("click", function () {
+          showNotification(
+            "Job alerts set up! You will receive personalized job matches daily.",
+            "success"
+          );
+        });
+
+      // Update profile
+      document
+        .querySelector(".quick-apply .btn-primary")
+        .addEventListener("click", function () {
+          showNotification(
+            "Profile updated! Your match score has improved.",
+            "success"
+          );
+
+          // Simulate improved match scores
+          document.querySelectorAll(".match-percent").forEach((percent) => {
+            const current = parseInt(percent.textContent);
+            if (current < 95) {
+              const newScore = Math.min(current + 5, 95);
+              percent.textContent = `${newScore}% Match`;
+              percent.previousElementSibling.querySelector(
+                ".match-fill"
+              ).style.width = `${newScore}%`;
+            }
+          });
+        });
+
+      // Trending jobs
+      document.querySelectorAll(".trending-job").forEach((job) => {
+        job.addEventListener("click", function () {
+          const skill = this.textContent;
+          searchInput.value = skill;
+          filterJobs();
+          showNotification(`Searching for jobs requiring ${skill}`, "info");
+        });
+      });
+
+      // Notification function
+      function showNotification(message, type) {
+        // Create notification element
+        const notification = document.createElement("div");
+        notification.className = `notification ${type}`;
+        notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-${
+                      type === "success" ? "check-circle" : "info-circle"
+                    }"></i>
+                    <span>${message}</span>
+                </div>
+                <button class="notification-close"><i class="fas fa-times"></i></button>
+            `;
+
+        // Add styles for notification
+        notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${
+                  type === "success" ? "var(--success)" : "var(--primary)"
+                };
+                color: white;
+                padding: 15px 20px;
+                border-radius: var(--border-radius);
+                box-shadow: var(--box-shadow);
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                z-index: 1000;
+                transform: translateX(150%);
+                transition: transform 0.3s ease;
+                max-width: 400px;
+            `;
+
+        document.body.appendChild(notification);
+
+        // Animate in
+        setTimeout(() => {
+          notification.style.transform = "translateX(0)";
+        }, 100);
+
+        // Close button
+        notification
+          .querySelector(".notification-close")
+          .addEventListener("click", function () {
+            notification.style.transform = "translateX(150%)";
+            setTimeout(() => {
+              document.body.removeChild(notification);
+            }, 300);
+          });
+
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+          if (document.body.contains(notification)) {
+            notification.style.transform = "translateX(150%)";
+            setTimeout(() => {
+              if (document.body.contains(notification)) {
+                document.body.removeChild(notification);
+              }
+            }, 300);
+          }
+        }, 5000);
+      }
+
+      // Simulate real-time updates
+      function simulateRealTimeUpdates() {
+        const updates = [
+          "Netflix posted 3 new React Native positions",
+          "Apple is hiring iOS developers in Cupertino",
+          "Spotify looking for backend engineers with Go experience",
+          "Uber increased salary bands for senior engineers by 15%",
+          "Airbnb hiring remote product designers globally",
+        ];
+
+        const companies = [
+          "Google",
+          "Meta",
+          "Amazon",
+          "Microsoft",
+          "Netflix",
+          "Apple",
+          "Spotify",
+        ];
+        const actions = [
+          "viewed your profile",
+          "saved your resume",
+          "shortlisted your application",
+        ];
+
+        setInterval(() => {
+          // Randomly add a live update
+          if (Math.random() > 0.7) {
+            const updateType = Math.random() > 0.5 ? "job" : "profile";
+
+            if (updateType === "job") {
+              const randomUpdate =
+                updates[Math.floor(Math.random() * updates.length)];
+              addLiveUpdate(randomUpdate, "job");
+            } else {
+              const randomCompany =
+                companies[Math.floor(Math.random() * companies.length)];
+              const randomAction =
+                actions[Math.floor(Math.random() * actions.length)];
+              addLiveUpdate(`${randomCompany} ${randomAction}`, "profile");
+            }
+          }
+        }, 10000); // Every 10 seconds
+      }
+
+      function addLiveUpdate(text, type) {
+        const liveUpdates = document.querySelector(".live-updates");
+        const updateItem = document.createElement("div");
+        updateItem.className = "update-item";
+
+        const icon = type === "job" ? "fa-bolt" : "fa-user-check";
+
+        updateItem.innerHTML = `
+                <div class="update-icon">
+                    <i class="fas ${icon}"></i>
+                </div>
+                <div class="update-text">${text}</div>
+                <div class="update-time">just now</div>
+            `;
+
+        // Add to top of live updates
+        liveUpdates.insertBefore(updateItem, liveUpdates.firstChild);
+
+        // Remove oldest update if more than 3
+        if (liveUpdates.children.length > 3) {
+          liveUpdates.removeChild(liveUpdates.lastChild);
+        }
+
+        // Show notification for important updates
+        if (type === "job") {
+          showNotification(`New job: ${text}`, "info");
+        }
+      }
+
+      // Initialize real-time updates
+      simulateRealTimeUpdates();
+
+      // Initialize job filtering
+      filterJobs();
+    </script>
+  </body>
+</html>
